@@ -48,7 +48,16 @@ jobs:
 
       - name: Build application
         run: |
-          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\build\build.ps1 -Platform x64 -Configuration Release '/p:BuildTests=false' '/p:CIBuild=true' '/p:IsPipeline=true'
+          $buildCommand = @'
+          . .\tools\build\build-common.ps1
+          if (-not (Ensure-VsDevEnvironment)) { exit 1 }
+          $script:RepoRoot = (Get-Location).Path
+          RestoreThenBuild (Join-Path $script:RepoRoot 'PowerToys.slnx') '/p:BuildTests=false /p:CIBuild=true /p:IsPipeline=true' 'x64' 'Release'
+          exit 0
+          '@
+          $scriptPath = Join-Path $env:RUNNER_TEMP 'build-lightswitch.ps1'
+          Set-Content -Path $scriptPath -Value $buildCommand -Encoding UTF8
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File $scriptPath
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($file in 'PowerToys.exe', 'PowerToys.LightSwitchModuleInterface.dll', 'WinUI3Apps\PowerToys.Settings.exe') {
             if (-not (Test-Path "x64\Release\$file")) { throw "Missing build output: $file" }
