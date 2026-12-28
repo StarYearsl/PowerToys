@@ -428,10 +428,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
 
         private static void StartUpdate()
         {
-            Process.Start(new ProcessStartInfo(Path.Combine(Helper.GetPowerToysInstallationFolder(), "PowerToys.exe"))
-            {
-                Arguments = "powertoys://update_now/",
-            });
+            Logger.LogInfo("Updates are disabled in the Light Switch-only build.");
         }
 
         private void OnUpdateStateFileChanged()

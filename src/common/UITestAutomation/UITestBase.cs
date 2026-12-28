@@ -517,14 +517,12 @@ public abstract class UITestBase : IDisposable
                 Environment.GetEnvironmentVariable("USERPROFILE") ?? string.Empty,
                 "AppData",
                 "LocalLow",
-                "Microsoft",
-                "PowerToys");
+                "Microsoft", "PowerToysLightSwitch");
             CopyLogFiles(localLow);
 
             var localAppData = Path.Combine(
                 Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? string.Empty,
-                "Microsoft",
-                "PowerToys");
+                "Microsoft", "PowerToysLightSwitch");
             CopyLogFiles(localAppData);
         }
         catch

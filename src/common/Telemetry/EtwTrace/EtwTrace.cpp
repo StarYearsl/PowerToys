@@ -16,7 +16,7 @@ namespace fs = std::filesystem;
 
 namespace
 {
-    constexpr inline const wchar_t* DataDiagnosticsRegKey = L"Software\\Classes\\PowerToys";
+    constexpr inline const wchar_t* DataDiagnosticsRegKey = L"Software\\Classes\\PowerToysLightSwitch";
     constexpr inline const wchar_t* DataDiagnosticsRegValueName = L"AllowDataDiagnostics";
     constexpr inline const wchar_t* ViewDataDiagnosticsRegValueName = L"DataDiagnosticsViewEnabled";
 
@@ -27,7 +27,7 @@ namespace
         std::wstring result{ local_app_path };
         CoTaskMemFree(local_app_path);
 
-        result += L"\\Microsoft\\PowerToys";
+        result += L"\\Microsoft\\PowerToysLightSwitch";
         std::filesystem::path save_path(result);
         if (!std::filesystem::exists(save_path))
         {

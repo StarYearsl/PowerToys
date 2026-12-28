@@ -59,11 +59,11 @@ namespace registry
 
     namespace install_scope
     {
-        const wchar_t INSTALL_SCOPE_REG_KEY[] = L"Software\\Classes\\powertoys\\";
+        const wchar_t INSTALL_SCOPE_REG_KEY[] = L"Software\\Classes\\PowerToysLightSwitch\\";
         const wchar_t UNINSTALL_REG_KEY[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall";
         
         // Bundle UpgradeCode from PowerToys.wxs (with braces as stored in registry)
-        const wchar_t BUNDLE_UPGRADE_CODE[] = L"{6341382D-C0A9-4238-9188-BE9607E3FAB2}";
+        const wchar_t BUNDLE_UPGRADE_CODE[] = L"{B6B9093F-0A53-5E78-BE5D-744F7B8EAA1E}";
 
         enum class InstallScope
         {

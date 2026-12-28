@@ -66,67 +66,11 @@ namespace
 {
     // Every module Runner can load. Keep keys, defaults and policy callbacks in sync with the module interfaces.
     constexpr ModuleRegistration knownModules[] = {
-        { L"FancyZones", L"PowerToys.FancyZonesModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredFancyZonesEnabledValue },
-        { L"File Explorer", L"PowerToys.powerpreview.dll", DefaultEnabled::Yes },
-        { L"Image Resizer", L"WinUI3Apps\\PowerToys.ImageResizerExt.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredImageResizerEnabledValue },
-        { L"Keyboard Manager", L"PowerToys.KeyboardManager.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredKeyboardManagerEnabledValue },
-        { L"PowerToys Run", L"PowerToys.Launcher.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredPowerLauncherEnabledValue },
-        { L"PowerRename", L"WinUI3Apps\\PowerToys.PowerRenameExt.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredPowerRenameEnabledValue },
-        { L"Shortcut Guide", L"WinUI3Apps\\PowerToys.ShortcutGuideModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredShortcutGuideEnabledValue },
-        { L"ColorPicker", L"PowerToys.ColorPicker.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredColorPickerEnabledValue },
-        { L"Awake", L"PowerToys.AwakeModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredAwakeEnabledValue },
-        { L"FindMyMouse", L"PowerToys.FindMyMouse.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredFindMyMouseEnabledValue },
-        { L"MouseHighlighter", L"PowerToys.MouseHighlighter.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredMouseHighlighterEnabledValue },
-        { L"MouseJump", L"WinUI3Apps\\PowerToys.MouseJump.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredMouseJumpEnabledValue },
-        { L"AlwaysOnTop", L"PowerToys.AlwaysOnTopModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredAlwaysOnTopEnabledValue },
-        { L"MousePointerCrosshairs", L"PowerToys.MousePointerCrosshairs.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredMousePointerCrosshairsEnabledValue },
-        { L"AutoHideCursor", L"PowerToys.AutoHideCursor.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredAutoHideCursorEnabledValue },
-        { L"CursorWrap", L"PowerToys.CursorWrap.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredCursorWrapEnabledValue },
-        { L"MouseButtonLock", L"PowerToys.MouseButtonLock.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredMouseButtonLockEnabledValue },
-        { L"QuickAccent", L"PowerToys.PowerAccentModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredQuickAccentEnabledValue },
-        { L"TextExtractor", L"PowerToys.PowerOCRModuleInterface.dll", DefaultEnabled::BeforeWindows11, powertoys_gpo::getConfiguredTextExtractorEnabledValue },
-        { L"AdvancedPaste", L"PowerToys.AdvancedPasteModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredAdvancedPasteEnabledValue },
-        { L"File Locksmith", L"WinUI3Apps\\PowerToys.FileLocksmithExt.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredFileLocksmithEnabledValue },
-        { L"RegistryPreview", L"WinUI3Apps\\PowerToys.RegistryPreviewExt.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredRegistryPreviewEnabledValue },
-        { L"Measure Tool", L"WinUI3Apps\\PowerToys.MeasureToolModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredScreenRulerEnabledValue },
-        { L"NewPlus", L"WinUI3Apps\\PowerToys.NewPlus.ShellExtension.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredNewPlusEnabledValue },
-        { L"Hosts", L"WinUI3Apps\\PowerToys.HostsModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredHostsFileEditorEnabledValue, L"Microsoft.PowerToys.Hosts", L"SparsePackages\\Hosts.msix" },
-        { L"Peek", L"WinUI3Apps\\PowerToys.Peek.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredPeekEnabledValue },
-        { L"EnvironmentVariables", L"WinUI3Apps\\PowerToys.EnvironmentVariablesModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredEnvironmentVariablesEnabledValue, L"Microsoft.PowerToys.EnvironmentVariables", L"SparsePackages\\EnvironmentVariables.msix" },
-        { L"MouseWithoutBorders", L"PowerToys.MouseWithoutBordersModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredMouseWithoutBordersEnabledValue },
-        { L"CropAndLock", L"PowerToys.CropAndLockModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredCropAndLockEnabledValue },
-        { L"CmdNotFound", L"PowerToys.CmdNotFoundModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredCmdNotFoundEnabledValue },
-        { L"Workspaces", L"PowerToys.WorkspacesModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredWorkspacesEnabledValue },
-        { L"CmdPal", L"PowerToys.CmdPalModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredCmdPalEnabledValue },
-        { L"ZoomIt", L"PowerToys.ZoomItModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredZoomItEnabledValue },
-        { L"LightSwitch", L"PowerToys.LightSwitchModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredLightSwitchEnabledValue },
-        { L"PowerDisplay", L"PowerToys.PowerDisplayModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredPowerDisplayEnabledValue },
-        { L"GrabAndMove", L"PowerToys.GrabAndMoveModuleInterface.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredGrabAndMoveEnabledValue },
-        { L"AltWindowCycle", L"PowerToys.AltWindowCycle.dll", DefaultEnabled::No, powertoys_gpo::getConfiguredAltWindowCycleEnabledValue },
+        { L"LightSwitch", L"PowerToys.LightSwitchModuleInterface.dll", DefaultEnabled::Yes, powertoys_gpo::getConfiguredLightSwitchEnabledValue },
     };
 
-    const wchar_t PT_URI_PROTOCOL_SCHEME[] = L"powertoys://";
+    const wchar_t PT_URI_PROTOCOL_SCHEME[] = L"powertoyslightswitch://";
 
-    // "Local Settings" is the non-roaming part of HKCU, so the marker stays with the machine whose registrations were removed.
-    const wchar_t VIDEO_CONFERENCE_CLEANUP_MARKER_KEY[] = L"Software\\Classes\\Local Settings\\Software\\Microsoft\\PowerToys";
-    const wchar_t VIDEO_CONFERENCE_CLEANUP_DONE_VALUE[] = L"VideoConferenceMuteCleanupDone";
-
-    bool is_video_conference_cleanup_done()
-    {
-        DWORD value = 0;
-        DWORD size = sizeof(value);
-        return RegGetValueW(HKEY_CURRENT_USER, VIDEO_CONFERENCE_CLEANUP_MARKER_KEY, VIDEO_CONFERENCE_CLEANUP_DONE_VALUE, RRF_RT_REG_DWORD, nullptr, &value, &size) == ERROR_SUCCESS && value == 1;
-    }
-
-    void mark_video_conference_cleanup_done()
-    {
-        const DWORD value = 1;
-        const LSTATUS result = RegSetKeyValueW(HKEY_CURRENT_USER, VIDEO_CONFERENCE_CLEANUP_MARKER_KEY, VIDEO_CONFERENCE_CLEANUP_DONE_VALUE, REG_DWORD, &value, sizeof(value));
-        if (result != ERROR_SUCCESS)
-        {
-            Logger::warn(L"Failed to record Video Conference Mute cleanup marker, error: {}", result);
-        }
-    }
 }
 
 std::span<const ModuleRegistration> known_modules()
@@ -146,88 +90,6 @@ void chdir_current_executable()
     }
 }
 
-// Detect AI capabilities by calling ImageResizer in detection mode.
-// This runs in a background thread to avoid blocking the main startup.
-// ImageResizer writes the result to a cache file that it reads on normal startup.
-void DetectAiCapabilitiesAsync(bool skipSettingsCheck)
-{
-    std::thread([skipSettingsCheck]() {
-        try
-        {
-            // Check if ImageResizer module is enabled (skip if called from apply_general_settings)
-            if (!skipSettingsCheck)
-            {
-                auto settings = PTSettingsHelper::load_general_settings();
-                if (json::has(settings, L"enabled", json::JsonValueType::Object))
-                {
-                    auto enabledModules = settings.GetNamedObject(L"enabled");
-                    if (json::has(enabledModules, L"Image Resizer", json::JsonValueType::Boolean))
-                    {
-                        bool isEnabled = enabledModules.GetNamedBoolean(L"Image Resizer", false);
-                        if (!isEnabled)
-                        {
-                            Logger::info(L"ImageResizer module is disabled, skipping AI detection");
-                            return;
-                        }
-                    }
-                }
-            }
-
-            // Get ImageResizer.exe path (located in WinUI3Apps folder)
-            std::wstring imageResizerPath = get_module_folderpath();
-            imageResizerPath += L"\\WinUI3Apps\\PowerToys.ImageResizer.exe";
-
-            if (!std::filesystem::exists(imageResizerPath))
-            {
-                Logger::warn(L"ImageResizer.exe not found at {}, skipping AI detection", imageResizerPath);
-                return;
-            }
-
-            Logger::info(L"Starting AI capability detection via ImageResizer");
-
-            // Call ImageResizer --detect-ai
-            SHELLEXECUTEINFO sei = { sizeof(sei) };
-            sei.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_FLAG_NO_UI;
-            sei.lpFile = imageResizerPath.c_str();
-            sei.lpParameters = L"--detect-ai";
-            sei.nShow = SW_HIDE;
-
-            if (ShellExecuteExW(&sei))
-            {
-                const wil::unique_handle process{ sei.hProcess };
-
-                // Wait for detection to complete (with timeout)
-                DWORD waitResult = WaitForSingleObject(process.get(), 30000); // 30 second timeout
-
-                if (waitResult == WAIT_OBJECT_0)
-                {
-                    Logger::info(L"AI capability detection completed successfully");
-                }
-                else if (waitResult == WAIT_TIMEOUT)
-                {
-                    Logger::warn(L"AI capability detection timed out");
-                }
-                else
-                {
-                    Logger::warn(L"AI capability detection wait failed");
-                }
-            }
-            else
-            {
-                Logger::warn(L"Failed to launch ImageResizer for AI detection, error: {}", GetLastError());
-            }
-        }
-        catch (const std::exception& e)
-        {
-            Logger::error("Exception during AI capability detection: {}", e.what());
-        }
-        catch (...)
-        {
-            Logger::error("Unknown exception during AI capability detection");
-        }
-    }).detach();
-}
-
 inline wil::unique_mutex_nothrow create_msi_mutex()
 {
     return createAppMutex(POWERTOYS_MSI_MUTEX_NAME);
@@ -235,8 +97,8 @@ inline wil::unique_mutex_nothrow create_msi_mutex()
 
 void open_menu_from_another_instance(std::optional<std::string> settings_window)
 {
-    const HWND hwnd_main = FindWindowW(L"PToyTrayIconWindow", nullptr);
-    LPARAM msg = static_cast<LPARAM>(ESettingsWindowNames::Dashboard);
+    const HWND hwnd_main = FindWindowW(L"PToyLightSwitchTrayIconWindow", nullptr);
+    LPARAM msg = static_cast<LPARAM>(ESettingsWindowNames::LightSwitch);
     if (settings_window.has_value() && settings_window.value() != "")
     {
         msg = static_cast<LPARAM>(ESettingsWindowNames_from_string(settings_window.value()));
@@ -262,11 +124,7 @@ int runner(bool isProcessElevated, bool openSettings, std::string settingsWindow
     auto const settings = get_general_settings();
     start_tray_icon(isProcessElevated, settings.showThemeAdaptiveTrayIcon);
 
-    if (settings.enableQuickAccess)
-    {
-        QuickAccessHost::start();
-    }
-    update_quick_access_hotkey(settings.enableQuickAccess, settings.quickAccessShortcut);
+    update_quick_access_hotkey(false, settings.quickAccessShortcut);
     set_tray_icon_visible(settings.showSystemTrayIcon);
     CentralizedKeyboardHook::Start();
 
@@ -285,44 +143,10 @@ int runner(bool isProcessElevated, bool openSettings, std::string settingsWindow
             }.detach();
         }
 
-        std::thread{ [] {
-            PeriodicUpdateWorker();
-        } }.detach();
-
-        // Start AI capability detection in background (Windows 11+ only)
-        // AI Super Resolution is not supported on Windows 10
-        // This calls ImageResizer --detect-ai which writes result to cache file
-        if (package::IsWin11OrGreater())
-        {
-            DetectAiCapabilitiesAsync();
-        }
-        else
-        {
-            Logger::info(L"AI capability detection skipped: Windows 10 does not support AI Super Resolution");
-        }
-
         chdir_current_executable();
 
-        // We deprecated a utility called Video Conference Mute, which registered itself as a video input device.
-        // When running elevated, we try to clean up the device registration from previous installations.
-        // A user-scope installer can't remove the HKCR / HKLM WOW6432Node registration due to lack of permissions,
-        // and upgrades from 0.87 or older may still have it, so the elevated runner is the only place this reliably happens.
-        // The marker is recorded only after every key is gone, so a failed cleanup is retried on the next elevated start.
-        if (isProcessElevated && !is_video_conference_cleanup_done())
-        {
-            const LSTATUS cleanupResult = clean_video_conference();
-            if (cleanupResult == ERROR_SUCCESS)
-            {
-                mark_video_conference_cleanup_done();
-            }
-            else
-            {
-                Logger::warn(L"Video Conference Mute cleanup failed, will retry on next elevated start, error: {}", cleanupResult);
-            }
-        }
-
         set_module_loading_allowed(true);
-        set_sparse_package_reconcile_allowed(true);
+
         // Start initial powertoys
         start_enabled_powertoys();
         std::wstring product_version = get_product_version();
@@ -345,16 +169,10 @@ int runner(bool isProcessElevated, bool openSettings, std::string settingsWindow
             {
                 open_settings_window(settings_startup.request->page);
             }
-            else if (openOobe)
+            else if (openOobe || openScoobe)
             {
-                if (open_oobe_window())
-                {
-                    PTSettingsHelper::save_oobe_opened_state();
-                }
-            }
-            else if (openScoobe)
-            {
-                open_scoobe_window();
+                open_settings_window(std::wstring{ L"LightSwitch" });
+                PTSettingsHelper::save_oobe_opened_state();
             }
         }
 
@@ -555,18 +373,6 @@ int WINAPI WinMain(HINSTANCE /*hInstance*/, HINSTANCE /*hPrevInstance*/, LPSTR l
 
     bool openScoobe = false;
     bool showRestartNotificationAfterUpdate = false;
-    try
-    {
-        std::wstring last_version_run = PTSettingsHelper::get_last_version_run();
-        const auto product_version = get_product_version();
-        openScoobe = product_version != last_version_run;
-        showRestartNotificationAfterUpdate = openScoobe;
-        Logger::info(L"Scoobe: product_version={} last_version_run={}", product_version, last_version_run);
-    }
-    catch (const std::exception& e)
-    {
-        Logger::error("Failed to get last version with an exception: {}", e.what());
-    }
 
     int result = 0;
     try
@@ -584,7 +390,7 @@ int WINAPI WinMain(HINSTANCE /*hInstance*/, HINSTANCE /*hPrevInstance*/, LPSTR l
 
             // Take ownership under the lock, then destroy outside it: module teardown runs module code.
             set_module_loading_allowed(false);
-            set_sparse_package_reconcile_allowed(false);
+
             std::map<std::wstring, PowertoyModule> unloading;
             {
                 std::scoped_lock lock(modules_mutex());

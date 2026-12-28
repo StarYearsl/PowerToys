@@ -26,7 +26,7 @@ namespace LightSwitchServiceUnitTests
         {
             static std::atomic<unsigned int> sequence = 0;
             CliPipeServer::Options options;
-            options.pipeName = L"\\\\.\\pipe\\PowerToys_LightSwitch_Cli_Test_" + std::to_wstring(GetCurrentProcessId()) +
+            options.pipeName = L"\\\\.\\pipe\\PowerToysLightSwitch_Cli_Test_" + std::to_wstring(GetCurrentProcessId()) +
                                L"_" + std::to_wstring(GetTickCount64()) + L"_" + std::to_wstring(++sequence);
             options.readTimeoutMs = 2000;
             options.writeTimeoutMs = 2000;

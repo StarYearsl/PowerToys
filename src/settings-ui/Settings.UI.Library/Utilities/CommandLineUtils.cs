@@ -26,12 +26,6 @@ public class CommandLineUtils
     /// Executes SettingsRepository<moduleSettingsType>.GetInstance(settingsUtils).SettingsConfig, except for File Locksmith
     public static ISettingsConfig GetSettingsConfigFor(Type moduleSettingsType, SettingsUtils settingsUtils)
     {
-        // File Locksmith reads file-locksmith-settings.json, not the settings.json the repository uses.
-        if (moduleSettingsType == typeof(FileLocksmithSettings))
-        {
-            return FileLocksmithSettingsAdapter.Load(settingsUtils);
-        }
-
         var genericSettingsRepositoryType = typeof(SettingsRepository<>);
         var moduleSettingsRepositoryType = genericSettingsRepositoryType.MakeGenericType(moduleSettingsType);
 

@@ -214,7 +214,7 @@ try
     wil::unique_hlocal_security_descriptor descriptor;
     THROW_IF_WIN32_BOOL_FALSE(ConvertStringSecurityDescriptorToSecurityDescriptorW(sddl.c_str(), SDDL_REVISION_1, descriptor.put(), nullptr));
     SECURITY_ATTRIBUTES attributes{ sizeof(attributes), descriptor.get(), FALSE };
-    const auto name = L"\\\\.\\pipe\\powertoys_settings_cli_" + std::to_wstring(GetCurrentProcessId());
+    const auto name = L"\\\\.\\pipe\\powertoyslightswitch_settings_cli_" + std::to_wstring(GetCurrentProcessId());
     cli_stop_event.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
     THROW_LAST_ERROR_IF(!cli_stop_event);
     cli_pipe.reset(CreateNamedPipeW(name.c_str(), PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED | FILE_FLAG_FIRST_PIPE_INSTANCE, PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_REJECT_REMOTE_CLIENTS, 1, 4096, 4096, 0, &attributes));
@@ -684,8 +684,8 @@ void run_settings_window(bool show_oobe_window, bool show_scoobe_window, std::op
     executable_path.append(L"\\WinUI3Apps\\PowerToys.Settings.exe");
 
     // Args 2,3: pipe server. Generate unique names for the pipes, if getting a UUID is possible.
-    std::wstring powertoys_pipe_name(L"\\\\.\\pipe\\powertoys_runner_");
-    std::wstring settings_pipe_name(L"\\\\.\\pipe\\powertoys_settings_");
+    std::wstring powertoys_pipe_name(L"\\\\.\\pipe\\powertoyslightswitch_runner_");
+    std::wstring settings_pipe_name(L"\\\\.\\pipe\\powertoyslightswitch_settings_");
     UUID temp_uuid;
     wchar_t* uuid_chars = nullptr;
     if (UuidCreate(&temp_uuid) == RPC_S_UUID_NO_ADDRESS)
@@ -965,7 +965,7 @@ void open_settings_window(std::optional<std::wstring> settings_window)
         {
             if (current_settings_ipc)
             {
-                std::wstring msg = L"{\"ShowYourself\":\"" + settings_window.value_or(L"Dashboard") + L"\"}";
+                std::wstring msg = L"{\"ShowYourself\":\"" + settings_window.value_or(L"LightSwitch") + L"\"}";
                 current_settings_ipc->send(msg);
             }
             return;
@@ -1000,12 +1000,12 @@ void close_settings_window()
 
 bool open_oobe_window()
 {
-    return launch_settings_window(true, false, std::nullopt);
+    return launch_settings_window(false, false, std::wstring{ L"LightSwitch" });
 }
 
 void open_scoobe_window()
 {
-    launch_settings_window(false, true, std::nullopt);
+    launch_settings_window(false, false, std::wstring{ L"LightSwitch" });
 }
 
 std::string ESettingsWindowNames_to_string(ESettingsWindowNames value)

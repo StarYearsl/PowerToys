@@ -50,7 +50,7 @@ namespace // Strings in this namespace should not be localized
     constexpr std::wstring_view TASK_ENTRYPOINT = L"BackgroundActivator.BackgroundHandler";
     constexpr std::wstring_view PACKAGED_APPLICATION_ID = L"PowerToys";
 
-    std::wstring APPLICATION_ID = L"Microsoft.PowerToysWin32";
+    std::wstring APPLICATION_ID = L"StarYearsl.PowerToysLightSwitch";
     constexpr std::wstring_view DEFAULT_TOAST_GROUP = L"PowerToysToastTag";
 }
 
@@ -60,7 +60,7 @@ static DWORD loop_thread_id()
     return thread_id;
 }
 
-class DECLSPEC_UUID("DD5CACDA-7C2E-4997-A62A-04A597B58F76") NotificationActivator : public INotificationActivationCallback
+class DECLSPEC_UUID("291D7DEF-B0D0-57DD-9B4E-E4A41692591B") NotificationActivator : public INotificationActivationCallback
 {
 public:
     HRESULT __stdcall QueryInterface(_In_ REFIID iid, _Outptr_ void** resultInterface) override

@@ -48,7 +48,7 @@ namespace light_switch_cli
     {
         DWORD sessionId = 0;
         winrt::check_bool(ProcessIdToSessionId(GetCurrentProcessId(), &sessionId));
-        return L"\\\\.\\pipe\\PowerToys_LightSwitch_Cli_" + std::to_wstring(sessionId);
+        return L"\\\\.\\pipe\\PowerToysLightSwitch_Cli_" + std::to_wstring(sessionId);
     }
 
     class CliPipeServer::Impl

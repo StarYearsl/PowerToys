@@ -83,11 +83,11 @@ void ShowNewVersionAvailable(const new_version_download_info& info)
                                 GET_RESOURCE_STRING(IDS_TOAST_TITLE),
                                 {},
                                 { link_button{ GET_RESOURCE_STRING(IDS_GITHUB_NEW_VERSION_UPDATE_NOW),
-                                               L"powertoys://update_now/" },
+                                               L"powertoyslightswitch://update_now/" },
                                   link_button{ GET_RESOURCE_STRING(IDS_GITHUB_NEW_VERSION_MORE_INFO),
-                                               L"powertoys://open_overview/" } },
+                                               L"powertoyslightswitch://open_overview/" } },
                                 std::move(toast_params),
-                                L"powertoys://open_overview/");
+                                L"powertoyslightswitch://open_overview/");
 }
 
 void ShowOpenSettingsForUpdate(const new_version_download_info& info)
@@ -98,7 +98,7 @@ void ShowOpenSettingsForUpdate(const new_version_download_info& info)
 
     std::vector<action_t> actions = {
         link_button{ GET_RESOURCE_STRING(IDS_GITHUB_NEW_VERSION_MORE_INFO),
-                     L"powertoys://open_overview/" },
+                     L"powertoyslightswitch://open_overview/" },
     };
     auto contents = UpdateAvailableMessage(info);
     contents += L'\n';
@@ -108,7 +108,7 @@ void ShowOpenSettingsForUpdate(const new_version_download_info& info)
                                 {},
                                 std::move(actions),
                                 std::move(toast_params),
-                                L"powertoys://open_overview/");
+                                L"powertoyslightswitch://open_overview/");
 }
 
 SHELLEXECUTEINFOW LaunchPowerToysUpdate(const wchar_t* cmdline)
@@ -122,7 +122,6 @@ SHELLEXECUTEINFOW LaunchPowerToysUpdate(const wchar_t* cmdline)
     sei.lpFile = powertoysUpdaterPath.c_str();
     sei.nShow = SW_SHOWNORMAL;
     sei.lpParameters = cmdline;
-    ShellExecuteExW(&sei);
     return sei;
 }
 
@@ -245,104 +244,10 @@ void ProcessNewVersionInfo(const github_version_info& version_info,
 
 void PeriodicUpdateWorker()
 {
-    for (;;)
-    {
-        auto state = UpdateState::read();
-        int64_t sleep_minutes_till_next_update = UPDATE_CHECK_AFTER_FAILED_INTERVAL_MINUTES;
-        if (state.githubUpdateLastCheckedDate.has_value())
-        {
-            int64_t last_checked_minutes_ago = timeutil::diff::in_minutes(timeutil::now(), *state.githubUpdateLastCheckedDate);
-            if (last_checked_minutes_ago < 0)
-            {
-                last_checked_minutes_ago = UPDATE_CHECK_INTERVAL_MINUTES;
-            }
-            sleep_minutes_till_next_update = max(0, UPDATE_CHECK_INTERVAL_MINUTES - last_checked_minutes_ago);
-        }
-
-        std::this_thread::sleep_for(std::chrono::minutes{ sleep_minutes_till_next_update });
-
-        // Auto download setting.
-        bool download_update = !IsMeteredConnection() && get_general_settings().downloadUpdatesAutomatically;
-        if (powertoys_gpo::getDisableAutomaticUpdateDownloadValue() == powertoys_gpo::gpo_rule_configured_enabled)
-        {
-            Logger::info(L"Automatic download of updates is disabled by GPO.");
-            download_update = false;
-        }
-
-        bool version_info_obtained = false;
-        try
-        {
-            const auto new_version_info = std::move(get_github_version_info_async(effective_include_prerelease_updates())).get();
-            if (new_version_info.has_value())
-            {
-                version_info_obtained = true;
-                bool updateAvailable = std::holds_alternative<new_version_download_info>(*new_version_info);
-                std::wstring fromVersion = get_product_version();
-                std::wstring toVersion = updateAvailable ? std::get<new_version_download_info>(*new_version_info).version.toWstring() : L"";
-                Trace::UpdateCheckCompleted(true, updateAvailable, fromVersion, toVersion);
-                ProcessNewVersionInfo(*new_version_info, state, download_update, true);
-            }
-            else
-            {
-                Trace::UpdateCheckCompleted(false, false, get_product_version(), L"");
-                Logger::error(L"Couldn't obtain version info from github: {}", new_version_info.error());
-            }
-        }
-        catch (...)
-        {
-            Logger::error("periodic_update_worker: error while processing version info");
-        }
-
-        if (version_info_obtained)
-        {
-            UpdateState::store([&](UpdateState& v) {
-                v = std::move(state);
-            });
-        }
-        else
-        {
-            std::this_thread::sleep_for(std::chrono::minutes{ UPDATE_CHECK_AFTER_FAILED_INTERVAL_MINUTES });
-        }
-    }
+    // This customized build does not install official PowerToys updates.
 }
 
 void CheckForUpdatesCallback()
 {
-    Logger::trace(L"Check for updates callback invoked");
-    auto state = UpdateState::read();
-    try
-    {
-        auto new_version_info = std::move(get_github_version_info_async(effective_include_prerelease_updates())).get();
-        if (!new_version_info)
-        {
-            // We couldn't get a new version from github for some reason, log error
-            state.state = UpdateState::networkError;
-            Trace::UpdateCheckCompleted(false, false, get_product_version(), L"");
-            Logger::error(L"Couldn't obtain version info from github: {}", new_version_info.error());
-        }
-        else
-        {
-            // Auto download setting
-            bool download_update = !IsMeteredConnection() && get_general_settings().downloadUpdatesAutomatically;
-            if (powertoys_gpo::getDisableAutomaticUpdateDownloadValue() == powertoys_gpo::gpo_rule_configured_enabled)
-            {
-                Logger::info(L"Automatic download of updates is disabled by GPO.");
-                download_update = false;
-            }
-
-            bool updateAvailable = std::holds_alternative<new_version_download_info>(*new_version_info);
-            std::wstring fromVersion = get_product_version();
-            std::wstring toVersion = updateAvailable ? std::get<new_version_download_info>(*new_version_info).version.toWstring() : L"";
-            Trace::UpdateCheckCompleted(true, updateAvailable, fromVersion, toVersion);
-            ProcessNewVersionInfo(*new_version_info, state, download_update, false);
-        }
-
-        UpdateState::store([&](UpdateState& v) {
-            v = std::move(state);
-        });
-    }
-    catch (...)
-    {
-        Logger::error("CheckForUpdatesCallback: error while processing version info");
-    }
+    Logger::info(L"Updates are disabled in the Light Switch-only build.");
 }

@@ -69,7 +69,7 @@ namespace
 
     std::wstring build_event_name(const wchar_t* suffix)
     {
-        std::wstring name = L"Local\\PowerToysQuickAccess_";
+        std::wstring name = L"Local\\PTLS_PowerToysQuickAccess_";
         name += std::to_wstring(GetCurrentProcessId());
         if (suffix)
         {
@@ -212,8 +212,8 @@ namespace QuickAccessHost
             return;
         }
 
-        runner_pipe_name = L"\\\\.\\pipe\\powertoys_quick_access_runner_";
-        app_pipe_name = L"\\\\.\\pipe\\powertoys_quick_access_ui_";
+        runner_pipe_name = L"\\\\.\\pipe\\powertoyslightswitch_quick_access_runner_";
+        app_pipe_name = L"\\\\.\\pipe\\powertoyslightswitch_quick_access_ui_";
         UUID temp_uuid;
         wchar_t* uuid_chars = nullptr;
         if (UuidCreate(&temp_uuid) == RPC_S_UUID_NO_ADDRESS)

@@ -23,7 +23,7 @@ internal static class CliProtocol
         get
         {
             using var process = Process.GetCurrentProcess();
-            return $"PowerToys_LightSwitch_Cli_{process.SessionId}";
+            return $"PowerToysLightSwitch_Cli_{process.SessionId}";
         }
     }
 

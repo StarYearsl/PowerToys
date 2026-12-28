@@ -18,7 +18,6 @@ using Microsoft.PowerToys.Settings.UI.Library;
 using Microsoft.PowerToys.Settings.UI.Library.Helpers;
 using Microsoft.PowerToys.Settings.UI.Library.Interfaces;
 using Microsoft.PowerToys.Settings.UI.SerializationContext;
-using PowerDisplay.Models;
 using PowerToys.GPOWrapper;
 using Settings.UI.Library;
 using Settings.UI.Library.Helpers;
@@ -27,8 +26,6 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
 {
     public partial class LightSwitchViewModel : PageViewModelBase
     {
-        private bool _isProfilesLoading;
-
         protected override string ModuleName => LightSwitchSettings.ModuleName;
 
         private Func<string, int> SendConfigMSG { get; }
@@ -53,8 +50,6 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
                 "SunsetToSunrise",
                 "FollowNightLight",
             };
-
-            IsPowerDisplayEnabled = GeneralSettingsConfig.Enabled.PowerDisplay;
         }
 
         public override Dictionary<string, HotkeySettings[]> GetAllHotkeySettings()
@@ -578,201 +573,6 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             OnPropertyChanged(propertyName);
         }
 
-        // PowerDisplay Integration Properties and Methods
-        public ObservableCollection<PowerDisplayProfile> AvailableProfiles { get; } = new ObservableCollection<PowerDisplayProfile>();
-
-        public bool IsPowerDisplayEnabled
-        {
-            get => _isPowerDisplayEnabled;
-            set
-            {
-                if (_isPowerDisplayEnabled != value)
-                {
-                    _isPowerDisplayEnabled = value;
-                    NotifyPropertyChanged();
-                    NotifyPropertyChanged(nameof(ShowPowerDisplayDisabledWarning));
-                    NotifyPropertyChanged(nameof(CanSelectPowerDisplayProfile));
-                }
-            }
-        }
-
-        public bool ShowPowerDisplayDisabledWarning => !IsPowerDisplayEnabled;
-
-        public bool IsProfilesLoading
-        {
-            get => _isProfilesLoading;
-            private set
-            {
-                if (_isProfilesLoading == value)
-                {
-                    return;
-                }
-
-                _isProfilesLoading = value;
-                NotifyPropertyChanged(nameof(IsProfilesLoading));
-                NotifyPropertyChanged(nameof(CanSelectPowerDisplayProfile));
-            }
-        }
-
-        public bool CanSelectPowerDisplayProfile => IsPowerDisplayEnabled && !IsProfilesLoading;
-
-        public bool EnableDarkModeProfile
-        {
-            get => ModuleSettings.Properties.EnableDarkModeProfile.Value;
-            set
-            {
-                if (!_refreshingModuleSettings && ModuleSettings.Properties.EnableDarkModeProfile.Value != value)
-                {
-                    ModuleSettings.Properties.EnableDarkModeProfile.Value = value;
-                    NotifyPropertyChanged();
-                    NotifyPropertyChanged(nameof(ShowPowerDisplayDisabledWarning));
-                    SaveSettings();
-                }
-            }
-        }
-
-        public bool EnableLightModeProfile
-        {
-            get => ModuleSettings.Properties.EnableLightModeProfile.Value;
-            set
-            {
-                if (!_refreshingModuleSettings && ModuleSettings.Properties.EnableLightModeProfile.Value != value)
-                {
-                    ModuleSettings.Properties.EnableLightModeProfile.Value = value;
-                    NotifyPropertyChanged();
-                    NotifyPropertyChanged(nameof(ShowPowerDisplayDisabledWarning));
-                    SaveSettings();
-                }
-            }
-        }
-
-        public PowerDisplayProfile? SelectedDarkModeProfile
-        {
-            get => _selectedDarkModeProfile;
-            set => SetSelectedProfile(ref _selectedDarkModeProfile, value, isDarkMode: true, nameof(SelectedDarkModeProfile));
-        }
-
-        public PowerDisplayProfile? SelectedLightModeProfile
-        {
-            get => _selectedLightModeProfile;
-            set => SetSelectedProfile(ref _selectedLightModeProfile, value, isDarkMode: false, nameof(SelectedLightModeProfile));
-        }
-
-        /// <summary>
-        /// Backing setter for the two theme profile selections: stores the object, persists the
-        /// canonical id while clearing any legacy name (saving only on change), and raises the
-        /// change notification for <paramref name="propertyName"/>.
-        /// </summary>
-        private void SetSelectedProfile(ref PowerDisplayProfile? field, PowerDisplayProfile? value, bool isDarkMode, string propertyName)
-        {
-            if (_refreshingModuleSettings || field == value)
-            {
-                return;
-            }
-
-            field = value;
-
-            if (_suppressProfileSelectionPersistence)
-            {
-                NotifyPropertyChanged(propertyName);
-                return;
-            }
-
-            var newId = value?.Id ?? 0;
-            var idProperty = isDarkMode
-                ? ModuleSettings.Properties.DarkModeProfileId
-                : ModuleSettings.Properties.LightModeProfileId;
-            var legacyNameProperty = isDarkMode
-                ? ModuleSettings.Properties.DarkModeProfile
-                : ModuleSettings.Properties.LightModeProfile;
-
-            if (LightSwitchProfileReferenceHelper.SetProfileId(
-                idProperty,
-                legacyNameProperty,
-                newId))
-            {
-                SaveSettings();
-            }
-
-            NotifyPropertyChanged(propertyName);
-        }
-
-        public async Task InitializeProfilesAsync(CancellationToken cancellationToken = default)
-        {
-            if (IsProfilesLoading)
-            {
-                return;
-            }
-
-            IsProfilesLoading = true;
-            _suppressProfileSelectionPersistence = true;
-            try
-            {
-                var profilesData = await ProfileHelper.LoadProfilesAsync(cancellationToken);
-
-                AvailableProfiles.Clear();
-                foreach (var profile in profilesData.GetAssignedProfiles())
-                {
-                    AvailableProfiles.Add(profile);
-                }
-
-                SelectByStoredReference(isDarkMode: true);
-                SelectByStoredReference(isDarkMode: false);
-            }
-            catch (Exception ex)
-            {
-                AvailableProfiles.Clear();
-                SetSelectedProfilesWithoutPersisting(null, null);
-                Logger.LogError($"Failed to load PowerDisplay profiles: {ex.Message}");
-            }
-            finally
-            {
-                _suppressProfileSelectionPersistence = false;
-                IsProfilesLoading = false;
-            }
-        }
-
-        private void SetSelectedProfilesWithoutPersisting(
-            PowerDisplayProfile? darkProfile,
-            PowerDisplayProfile? lightProfile)
-        {
-            _selectedDarkModeProfile = darkProfile;
-            _selectedLightModeProfile = lightProfile;
-            NotifyPropertyChanged(nameof(SelectedDarkModeProfile));
-            NotifyPropertyChanged(nameof(SelectedLightModeProfile));
-        }
-
-        /// <summary>
-        /// Selects the profile object for the given theme from settings by stored profile id. Zero
-        /// or a missing id produces no selection.
-        /// </summary>
-        private void SelectByStoredReference(bool isDarkMode)
-        {
-            var storedId = isDarkMode
-                ? ModuleSettings.Properties.DarkModeProfileId.Value
-                : ModuleSettings.Properties.LightModeProfileId.Value;
-            var match = storedId >= 1
-                ? AvailableProfiles.FirstOrDefault(profile => profile.Id == storedId)
-                : null;
-
-            if (isDarkMode)
-            {
-                if (_selectedDarkModeProfile != match)
-                {
-                    _selectedDarkModeProfile = match;
-                    NotifyPropertyChanged(nameof(SelectedDarkModeProfile));
-                }
-            }
-            else
-            {
-                if (_selectedLightModeProfile != match)
-                {
-                    _selectedLightModeProfile = match;
-                    NotifyPropertyChanged(nameof(SelectedLightModeProfile));
-                }
-            }
-        }
-
         public void RefreshEnabledState()
         {
             OnPropertyChanged(nameof(IsEnabled));
@@ -820,10 +620,6 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
                 OnPropertyChanged(nameof(SyncButtonInformation));
                 OnPropertyChanged(nameof(ScheduleMode));
                 OnPropertyChanged(nameof(ToggleThemeActivationShortcut));
-                OnPropertyChanged(nameof(EnableDarkModeProfile));
-                OnPropertyChanged(nameof(EnableLightModeProfile));
-                SelectByStoredReference(isDarkMode: true);
-                SelectByStoredReference(isDarkMode: false);
                 RefreshEnabledState();
             }
             finally
@@ -932,10 +728,5 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
         private TimeSpan? _sunriseTimeSpan;
         private TimeSpan? _sunsetTimeSpan;
 
-        // PowerDisplay integration
-        private bool _isPowerDisplayEnabled;
-        private PowerDisplayProfile? _selectedDarkModeProfile;
-        private PowerDisplayProfile? _selectedLightModeProfile;
-        private bool _suppressProfileSelectionPersistence;
     }
 }

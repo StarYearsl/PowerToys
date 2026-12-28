@@ -235,12 +235,12 @@ namespace Microsoft.PowerToys.Settings.UI.Views
 
         public void Refresh()
         {
-            shellFrame.Navigate(typeof(DashboardPage));
+            shellFrame.Navigate(typeof(LightSwitchPage));
         }
 
         public void OpenUpdateActivity()
         {
-            UpdateActivity.Open();
+            // Updates are disabled in this build.
         }
 
         public void BeginWindowSession()
@@ -318,20 +318,8 @@ namespace Microsoft.PowerToys.Settings.UI.Views
             }
         }
 
-        private void OOBEItem_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            ((App)App.Current)!.OpenOobe();
-        }
 
-        private void WhatIsNewItem_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            ((App)App.Current)!.OpenScoobe();
-        }
 
-        private async void FeedbackItem_Tapped(object sender, TappedRoutedEventArgs e)
-        {
-            await Launcher.LaunchUriAsync(new Uri("https://aka.ms/powerToysGiveFeedback"));
-        }
 
         private void NavigationView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
@@ -388,7 +376,7 @@ namespace Microsoft.PowerToys.Settings.UI.Views
 
         internal static void EnsurePageIsSelected()
         {
-            NavigationService.EnsurePageIsSelected(typeof(DashboardPage));
+            NavigationService.EnsurePageIsSelected(typeof(LightSwitchPage));
         }
 
         private void SetWindowTitle()
@@ -433,7 +421,7 @@ namespace Microsoft.PowerToys.Settings.UI.Views
 
         private void CloseDialog_Click(ContentDialog sender, ContentDialogButtonClickEventArgs args)
         {
-            const string ptTrayIconWindowClass = "PToyTrayIconWindow"; // Defined in runner/tray_icon.h
+            const string ptTrayIconWindowClass = "PToyLightSwitchTrayIconWindow"; // Defined in runner/tray_icon.h
             const nuint ID_CLOSE_MENU_COMMAND = 40001;                  // Generated resource from runner/runner.base.rc
 
             // Exit the XAML application
@@ -667,7 +655,7 @@ namespace Microsoft.PowerToys.Settings.UI.Views
                 var queryText = (args.QueryText ?? _lastQueryText)?.Trim();
                 if (string.IsNullOrWhiteSpace(queryText))
                 {
-                    NavigationService.Navigate<DashboardPage>();
+                    NavigationService.Navigate<LightSwitchPage>();
                     return;
                 }
 

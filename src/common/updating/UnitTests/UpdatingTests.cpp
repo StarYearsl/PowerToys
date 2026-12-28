@@ -577,7 +577,7 @@ namespace UpdatingUnitTests
         {
             const auto args = updating::BuildStage2Arguments(
                 L"-update_now_stage_2",
-                L"C:\\Users\\test\\AppData\\Local\\PowerToys\\Updates\\powertoyssetup-x64.exe",
+                L"C:\\Users\\test\\AppData\\Local\\PTLS_PowerToys\\Updates\\powertoyssetup-x64.exe",
                 L"C:\\Program Files\\PowerToys");
 
             // Must contain the stage 2 flag
@@ -657,7 +657,7 @@ namespace UpdatingUnitTests
         // Setup: Realistic paths with spaces and version numbers.
         TEST_METHOD(Stage2ArgumentsCanBeRoundTrippedThroughCommandLineToArgvW)
         {
-            const std::wstring installerPath = L"C:\\Users\\test user\\AppData\\Local\\PowerToys\\Updates\\powertoyssetup-0.86.0-x64.exe";
+            const std::wstring installerPath = L"C:\\Users\\test user\\AppData\\Local\\PTLS_PowerToys\\Updates\\powertoyssetup-0.86.0-x64.exe";
             const std::wstring installDir = L"C:\\Program Files\\PowerToys";
 
             const auto args = updating::BuildStage2Arguments(L"-update_now_stage_2", installerPath, installDir);

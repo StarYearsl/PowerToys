@@ -47,22 +47,6 @@ namespace
         }
     }
 
-    void unapply_registry_preview_shell_verb_if_present()
-    {
-        wil::unique_hkey key;
-        if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\Classes\\regfile\\shell\\preview", 0, KEY_READ, key.put()) != ERROR_SUCCESS)
-        {
-            return;
-        }
-        key.reset();
-
-        if (!getRegistryPreviewChangeSet(get_module_folderpath(), true).unApply())
-        {
-            Logger::error(L"Failed to unapply Registry Preview shell verb registry changes");
-        }
-        SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
-    }
-
     json::JsonObject create_default_ignored_conflict_properties()
     {
         json::JsonObject obj;
@@ -107,12 +91,12 @@ static bool show_tray_icon = true;
 static bool show_theme_adaptive_tray_icon = false;
 static bool run_as_elevated = false;
 static bool show_new_updates_toast_notification = true;
-static bool download_updates_automatically = true;
+static bool download_updates_automatically = false;
 static bool include_prerelease_updates = false;
 static bool show_whats_new_after_updates = true;
 static bool enable_experimentation = true;
 static bool enable_warnings_elevated_apps = true;
-static bool enable_quick_access = true;
+static bool enable_quick_access = false;
 static PowerToysSettings::HotkeyObject quick_access_shortcut;
 static DashboardSortOrder dashboard_sort_order = DashboardSortOrder::Alphabetical;
 static json::JsonObject ignored_conflict_properties = create_default_ignored_conflict_properties();
@@ -177,12 +161,12 @@ json::JsonObject load_general_settings()
     show_theme_adaptive_tray_icon = loaded.GetNamedBoolean(L"show_theme_adaptive_tray_icon", false);
     run_as_elevated = loaded.GetNamedBoolean(L"run_elevated", false);
     show_new_updates_toast_notification = loaded.GetNamedBoolean(L"show_new_updates_toast_notification", true);
-    download_updates_automatically = loaded.GetNamedBoolean(L"download_updates_automatically", true) && check_user_is_admin();
+    download_updates_automatically = false;
     include_prerelease_updates = loaded.GetNamedBoolean(L"include_prerelease_updates", false);
     show_whats_new_after_updates = loaded.GetNamedBoolean(L"show_whats_new_after_updates", true);
     enable_experimentation = loaded.GetNamedBoolean(L"enable_experimentation", true);
     enable_warnings_elevated_apps = loaded.GetNamedBoolean(L"enable_warnings_elevated_apps", true);
-    enable_quick_access = loaded.GetNamedBoolean(L"enable_quick_access", true);
+    enable_quick_access = false;
     if (json::has(loaded, L"quick_access_shortcut", json::JsonValueType::Object))
     {
         quick_access_shortcut = PowerToysSettings::HotkeyObject::from_json(loaded.GetNamedObject(L"quick_access_shortcut"));
@@ -250,7 +234,7 @@ GeneralSettings get_general_settings()
                 auto enabled_obj = loaded.GetNamedObject(L"enabled");
                 for (const auto& elem : enabled_obj)
                 {
-                    if (elem.Value().ValueType() == json::JsonValueType::Boolean)
+                    if (elem.Key() == L"LightSwitch" && elem.Value().ValueType() == json::JsonValueType::Boolean)
                     {
                         settings.isModulesEnabledMap[std::wstring{ elem.Key() }] = elem.Value().GetBoolean();
                     }
@@ -319,6 +303,11 @@ void apply_module_status_update(const json::JsonObject& module_config, bool save
     bool target_enabled = value.GetBoolean();
 
     const auto* registration = find_known_module(requestedName);
+    if (!registration && !strict)
+    {
+        Logger::warn(L"Ignoring unavailable module {}", requestedName);
+        return;
+    }
     const std::wstring name{ registration ? registration->key : requestedName };
     if (strict && !registration)
     {
@@ -355,13 +344,6 @@ void apply_module_status_update(const json::JsonObject& module_config, bool save
                 powertoy->enable();
                 auto& hkmng = HotkeyConflictDetector::HotkeyConflictManager::GetInstance();
                 hkmng.EnableHotkeyByModule(name);
-
-                // Trigger AI capability detection when ImageResizer is enabled
-                if (name == L"Image Resizer")
-                {
-                    Logger::info(L"ImageResizer enabled, triggering AI capability detection");
-                    DetectAiCapabilitiesAsync(true);  // Skip settings check since we know it's being enabled
-                }
             }
             else
             {
@@ -383,10 +365,6 @@ void apply_module_status_update(const json::JsonObject& module_config, bool save
         if (strict && target_enabled)
         {
             throw std::runtime_error("Module could not be loaded by the running PowerToys instance; no settings were changed.");
-        }
-        if (!target_enabled && name == L"RegistryPreview")
-        {
-            unapply_registry_preview_shell_verb_if_present();
         }
         Logger::info(L"apply_module_status_update: Module {} not loaded in memory; updating configuration only", name);
     }
@@ -468,7 +446,7 @@ void apply_general_settings(const json::JsonObject& general_configs, bool save)
 
     enable_warnings_elevated_apps = general_configs.GetNamedBoolean(L"enable_warnings_elevated_apps", true);
 
-    bool new_enable_quick_access = general_configs.GetNamedBoolean(L"enable_quick_access", true);
+    bool new_enable_quick_access = false;
     Logger::info(L"apply_general_settings: enable_quick_access={}, new_enable_quick_access={}", enable_quick_access, new_enable_quick_access);
 
     PowerToysSettings::HotkeyObject new_quick_access_shortcut;
@@ -500,7 +478,7 @@ void apply_general_settings(const json::JsonObject& general_configs, bool save)
 
     show_new_updates_toast_notification = general_configs.GetNamedBoolean(L"show_new_updates_toast_notification", true);
 
-    download_updates_automatically = general_configs.GetNamedBoolean(L"download_updates_automatically", true);
+    download_updates_automatically = false;
     include_prerelease_updates = general_configs.GetNamedBoolean(L"include_prerelease_updates", false);
     show_whats_new_after_updates = general_configs.GetNamedBoolean(L"show_whats_new_after_updates", true);
 
@@ -571,16 +549,16 @@ void apply_general_settings(const json::JsonObject& general_configs, bool save)
             }
             const std::wstring requestedName{ enabled_element.Key().c_str() };
             const auto* registration = find_known_module(requestedName);
+            if (!registration)
+            {
+                continue;
+            }
             const std::wstring name{ registration ? registration->key : requestedName };
             bool target_enabled = value.GetBoolean();
             auto* loaded = get_module_for_enabled_state(name, target_enabled);
             reconcile_sparse_package(name, target_enabled);
             if (!loaded)
             {
-                if (!target_enabled && name == L"RegistryPreview")
-                {
-                    unapply_registry_preview_shell_verb_if_present();
-                }
                 continue;
             }
             PowertoyModule& powertoy = *loaded;
@@ -596,13 +574,6 @@ void apply_general_settings(const json::JsonObject& general_configs, bool save)
                 powertoy->enable();
                 auto& hkmng = HotkeyConflictDetector::HotkeyConflictManager::GetInstance();
                 hkmng.EnableHotkeyByModule(name);
-
-                // Trigger AI capability detection when ImageResizer is enabled
-                if (name == L"Image Resizer")
-                {
-                    Logger::info(L"ImageResizer enabled, triggering AI capability detection");
-                    DetectAiCapabilitiesAsync(true);  // Skip settings check since we know it's being enabled
-                }
             }
             else
             {
@@ -676,6 +647,10 @@ void apply_general_settings(const json::JsonObject& general_configs, bool save)
 
                 const std::wstring requestedName{ enabled_element.Key().c_str() };
                 const auto* registration = find_known_module(requestedName);
+                if (!registration)
+                {
+                    continue;
+                }
                 const std::wstring name{ registration ? registration->key : requestedName };
                 const std::wstring preferenceName{ registration ? registration->settings_key() : requestedName };
 
@@ -726,16 +701,6 @@ void start_enabled_powertoys()
             hkmng.EnableHotkeyByModule(name);
             powertoy.UpdateHotkeyEx();
         }
-    }
-
-    if (!startup_plan.disabledWin11ContextMenuPackages.empty() && package::IsWin11OrGreater())
-    {
-        package::UnRegisterPackages(startup_plan.disabledWin11ContextMenuPackages);
-    }
-
-    if (startup_plan.unapplyDisabledRegistryPreviewShellVerb)
-    {
-        unapply_registry_preview_shell_verb_if_present();
     }
 
     Trace::ModuleStateSnapshot(get_product_version(), startup_plan);

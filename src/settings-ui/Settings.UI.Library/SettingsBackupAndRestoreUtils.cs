@@ -236,14 +236,14 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         {
             using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\\Microsoft", true))
             {
-                var ptKey = key.OpenSubKey("PowerToys", true);
+                var ptKey = key.OpenSubKey("PowerToysLightSwitch", true);
                 if (ptKey != null)
                 {
                     ptKey.SetValue(itemName, itemValue);
                 }
                 else
                 {
-                    var newPtKey = key.CreateSubKey("PowerToys");
+                    var newPtKey = key.CreateSubKey("PowerToysLightSwitch");
                     newPtKey.SetValue(itemName, itemValue);
                 }
             }
@@ -254,7 +254,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         /// </summary>
         public static string GetRegSettingsBackupAndRestoreRegItem(string itemName)
         {
-            using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\\Microsoft\\PowerToys"))
+            using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\\Microsoft\\PowerToysLightSwitch"))
             {
                 if (key != null)
                 {

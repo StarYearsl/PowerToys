@@ -17,16 +17,67 @@ namespace Microsoft.PowerToys.Settings.UI.Library.Utilities
     {
         public static readonly IFileSystem FileSystem = new FileSystem();
 
+        private static class ProcessQuery
+        {
+            [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+            internal static extern IntPtr OpenProcess(uint access, bool inheritHandle, int processId);
+
+            [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+            [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+            internal static extern bool QueryFullProcessImageName(IntPtr process, uint flags, System.Text.StringBuilder fileName, ref int size);
+
+            [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+            [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+            internal static extern bool CloseHandle(IntPtr handle);
+        }
+
         public static string UserLocalAppDataPath { get; set; } = string.Empty;
 
         public static bool AllowRunnerToForeground()
         {
             var result = false;
             var processes = Process.GetProcessesByName("PowerToys");
-            if (processes.Length > 0)
+            var installPath = ManagedCommon.PowerToysPathResolver.GetPowerToysInstallPath();
+            foreach (var process in processes)
             {
-                var pid = processes[0].Id;
-                result = NativeMethods.AllowSetForegroundWindow(pid);
+                using (process)
+                {
+                    if (installPath == null)
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        var expectedPath = Path.Combine(installPath, "PowerToys.exe");
+                        var handle = ProcessQuery.OpenProcess(0x1000, false, process.Id);
+                        if (handle != IntPtr.Zero)
+                        {
+                            try
+                            {
+                                var buffer = new System.Text.StringBuilder(32768);
+                                var size = buffer.Capacity;
+                                if (ProcessQuery.QueryFullProcessImageName(handle, 0, buffer, ref size) &&
+                                    string.Equals(buffer.ToString(), expectedPath, StringComparison.OrdinalIgnoreCase))
+                                {
+                                    result = NativeMethods.AllowSetForegroundWindow(process.Id);
+                                }
+                            }
+                            finally
+                            {
+                                ProcessQuery.CloseHandle(handle);
+                            }
+                        }
+                    }
+                    catch (System.ComponentModel.Win32Exception)
+                    {
+                        // The process may belong to an elevated instance or have exited.
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        // The process has exited.
+                    }
+                }
             }
 
             return result;
@@ -78,7 +129,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library.Utilities
         {
             fileSystem ??= FileSystem;
 
-            var path = fileSystem.Path.Combine(LocalApplicationDataFolder(), $"Microsoft\\PowerToys\\{moduleName}");
+            var path = fileSystem.Path.Combine(LocalApplicationDataFolder(), $"Microsoft\\PowerToysLightSwitch\\{moduleName}");
 
             if (!fileSystem.Directory.Exists(path))
             {

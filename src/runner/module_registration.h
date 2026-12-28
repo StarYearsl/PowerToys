@@ -49,29 +49,6 @@ struct ModuleRegistration
 
     bool has_required_preview_handler() const
     {
-        if (key != L"File Explorer")
-        {
-            return false;
-        }
-        for (const auto policy : { powertoys_gpo::getConfiguredSvgPreviewEnabledValue,
-                                   powertoys_gpo::getConfiguredMarkdownPreviewEnabledValue,
-                                   powertoys_gpo::getConfiguredMonacoPreviewEnabledValue,
-                                   powertoys_gpo::getConfiguredPdfPreviewEnabledValue,
-                                   powertoys_gpo::getConfiguredGcodePreviewEnabledValue,
-                                   powertoys_gpo::getConfiguredBgcodePreviewEnabledValue,
-                                   powertoys_gpo::getConfiguredSvgThumbnailsEnabledValue,
-                                   powertoys_gpo::getConfiguredPdfThumbnailsEnabledValue,
-                                   powertoys_gpo::getConfiguredGcodeThumbnailsEnabledValue,
-                                   powertoys_gpo::getConfiguredBgcodeThumbnailsEnabledValue,
-                                   powertoys_gpo::getConfiguredStlThumbnailsEnabledValue,
-                                   powertoys_gpo::getConfiguredQoiPreviewEnabledValue,
-                                   powertoys_gpo::getConfiguredQoiThumbnailsEnabledValue })
-        {
-            if (policy() == powertoys_gpo::gpo_rule_configured_enabled)
-            {
-                return true;
-            }
-        }
         return false;
     }
 
@@ -92,7 +69,7 @@ struct ModuleRegistration
     // An unloaded module is not running. Keep a saved true only to preserve the preference of a module that failed to load.
     bool unloaded_state(std::optional<bool> savedState) const
     {
-        return savedState.value_or(false) && apply_policy(true);
+        return savedState.value_or(enabled_by_default()) && apply_policy(true);
     }
 
     bool is_enabled(const json::JsonObject& settings) const
@@ -143,24 +120,8 @@ struct ModuleRegistration
     }
 };
 
-constexpr std::wstring_view win11_context_menu_package_name(std::wstring_view key) noexcept
+constexpr std::wstring_view win11_context_menu_package_name(std::wstring_view) noexcept
 {
-    if (key == L"Image Resizer")
-    {
-        return L"ImageResizerContextMenu";
-    }
-    if (key == L"PowerRename")
-    {
-        return L"PowerRenameContextMenu";
-    }
-    if (key == L"File Locksmith")
-    {
-        return L"FileLocksmithContextMenu";
-    }
-    if (key == L"NewPlus")
-    {
-        return L"NewPlusContextMenu";
-    }
     return {};
 }
 

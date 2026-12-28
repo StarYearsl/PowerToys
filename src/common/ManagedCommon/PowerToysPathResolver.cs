@@ -13,7 +13,7 @@ namespace ManagedCommon
     [SupportedOSPlatform("windows")]
     public class PowerToysPathResolver
     {
-        private const string PowerToysRegistryKey = @"Software\Classes\powertoys";
+        private const string PowerToysRegistryKey = @"Software\Classes\PowerToysLightSwitch";
         private const string PowerToysExe = "PowerToys.exe";
 
         /// <summary>

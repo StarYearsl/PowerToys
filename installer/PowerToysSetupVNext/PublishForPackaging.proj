@@ -6,12 +6,6 @@
 
   <ItemGroup>
     <ProjectToPublish Include="$(PowerToysRoot)\src\settings-ui\Settings.UI\PowerToys.Settings.csproj" />
-    <ProjectToPublish Include="$(PowerToysRoot)\src\modules\launcher\PowerLauncher\PowerLauncher.csproj" />
-    <ProjectToPublish Include="$(PowerToysRoot)\src\modules\previewpane\MonacoPreviewHandler\MonacoPreviewHandler.csproj" />
-    <ProjectToPublish Include="$(PowerToysRoot)\src\modules\previewpane\MarkdownPreviewHandler\MarkdownPreviewHandler.csproj" />
-    <ProjectToPublish Include="$(PowerToysRoot)\src\modules\previewpane\SvgPreviewHandler\SvgPreviewHandler.csproj" />
-    <ProjectToPublish Include="$(PowerToysRoot)\src\modules\previewpane\SvgThumbnailProvider\SvgThumbnailProvider.csproj" />
-    <ProjectToPublish Include="$(PowerToysRoot)\src\modules\FileLocksmith\FileLocksmithUI\FileLocksmithUI.csproj" />
   </ItemGroup>
 
   <Target Name="Publish">

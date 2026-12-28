@@ -9,7 +9,7 @@ namespace Microsoft.PowerToys.Telemetry
 {
     public static class DataDiagnosticsSettings
     {
-        private static readonly string DataDiagnosticsRegistryKey = @"HKEY_CURRENT_USER\Software\Classes\PowerToys\";
+        private static readonly string DataDiagnosticsRegistryKey = @"HKEY_CURRENT_USER\Software\Classes\PowerToysLightSwitch\";
         private static readonly string DataDiagnosticsRegistryValueName = @"AllowDataDiagnostics";
         private static readonly string DataDiagnosticsDataDiagnosticsUserActionRegistryValueName = @"DataDiagnosticsUserAction";
         private static readonly string DataDiagnosticsDataDiagnosticsViewDataRegistryValueName = @"DataDiagnosticsViewEnabled";

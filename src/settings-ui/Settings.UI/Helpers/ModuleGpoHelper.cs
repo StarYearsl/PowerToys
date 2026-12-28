@@ -57,46 +57,8 @@ namespace Microsoft.PowerToys.Settings.UI.Helpers
 
         public static System.Type GetModulePageType(ModuleType moduleType)
         {
-            return moduleType switch
-            {
-                ModuleType.AdvancedPaste => typeof(AdvancedPastePage),
-                ModuleType.AlwaysOnTop => typeof(AlwaysOnTopPage),
-                ModuleType.AutoHideCursor => typeof(MouseUtilsPage),
-                ModuleType.Awake => typeof(AwakePage),
-                ModuleType.CmdPal => typeof(CmdPalPage),
-                ModuleType.ColorPicker => typeof(ColorPickerPage),
-                ModuleType.CropAndLock => typeof(CropAndLockPage),
-                ModuleType.CursorWrap => typeof(MouseUtilsPage),
-                ModuleType.MouseButtonLock => typeof(MouseUtilsPage),
-                ModuleType.LightSwitch => typeof(LightSwitchPage),
-                ModuleType.EnvironmentVariables => typeof(EnvironmentVariablesPage),
-                ModuleType.FancyZones => typeof(FancyZonesPage),
-                ModuleType.FileLocksmith => typeof(FileLocksmithPage),
-                ModuleType.FindMyMouse => typeof(MouseUtilsPage),
-                ModuleType.AltWindowCycle => typeof(AltWindowCyclePage),
-                ModuleType.GeneralSettings => typeof(GeneralPage),
-                ModuleType.Hosts => typeof(HostsPage),
-                ModuleType.ImageResizer => typeof(ImageResizerPage),
-                ModuleType.KeyboardManager => typeof(KeyboardManagerPage),
-                ModuleType.MouseHighlighter => typeof(MouseUtilsPage),
-                ModuleType.MouseJump => typeof(MouseUtilsPage),
-                ModuleType.MousePointerCrosshairs => typeof(MouseUtilsPage),
-                ModuleType.MouseWithoutBorders => typeof(MouseWithoutBordersPage),
-                ModuleType.NewPlus => typeof(NewPlusPage),
-                ModuleType.Peek => typeof(PeekPage),
-                ModuleType.PowerRename => typeof(PowerRenamePage),
-                ModuleType.PowerLauncher => typeof(PowerLauncherPage),
-                ModuleType.PowerAccent => typeof(PowerAccentPage),
-                ModuleType.Workspaces => typeof(WorkspacesPage),
-                ModuleType.RegistryPreview => typeof(RegistryPreviewPage),
-                ModuleType.MeasureTool => typeof(MeasureToolPage),
-                ModuleType.ShortcutGuide => typeof(ShortcutGuidePage),
-                ModuleType.PowerOCR => typeof(PowerOcrPage),
-                ModuleType.PowerDisplay => typeof(PowerDisplayPage),
-                ModuleType.ZoomIt => typeof(ZoomItPage),
-                ModuleType.GrabAndMove => typeof(GrabAndMovePage),
-                _ => typeof(DashboardPage), // never called, all values listed above
-            };
+            return moduleType == ModuleType.GeneralSettings ? typeof(GeneralPage) : typeof(LightSwitchPage);
         }
+
     }
 }

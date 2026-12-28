@@ -39,10 +39,10 @@ TRACELOGGING_DEFINE_PROVIDER(
 const DWORD USERNAME_DOMAIN_LEN = DNLEN + UNLEN + 2; // Domain Name + '\' + User Name + '\0'
 const DWORD USERNAME_LEN = UNLEN + 1;                // User Name + '\0'
 
-static const wchar_t *POWERTOYS_EXE_COMPONENT = L"{A2C66D91-3485-4D00-B04D-91844E6B345B}";
-static const wchar_t *POWERTOYS_UPGRADE_CODE = L"{42B84BF7-5FBF-473B-9C8B-049DC16F7708}";
+static const wchar_t *POWERTOYS_EXE_COMPONENT = L"{4A426AB1-A4D0-5E29-BB97-66F461FFD965}";
+static const wchar_t *POWERTOYS_UPGRADE_CODE = L"{944839B0-EB1B-503C-A1BF-8CA5AD38B38A}";
 
-constexpr inline const wchar_t *DataDiagnosticsRegKey = L"Software\\Classes\\PowerToys";
+constexpr inline const wchar_t *DataDiagnosticsRegKey = L"Software\\Classes\\PowerToysLightSwitch";
 constexpr inline const wchar_t *DataDiagnosticsRegValueName = L"AllowDataDiagnostics";
 
 #define TraceLoggingWriteWrapper(provider, eventName, ...)   \
@@ -1141,7 +1141,7 @@ UINT __stdcall RemoveScheduledTasksCA(MSIHANDLE hInstall)
 
     // ------------------------------------------------------
     // Get the PowerToys task folder.
-    hr = pService->GetFolder(_bstr_t(L"\\PowerToys"), &pTaskFolder);
+    hr = pService->GetFolder(_bstr_t(L"\\PowerToysLightSwitch"), &pTaskFolder);
     if (FAILED(hr))
     {
         // Folder doesn't exist. No need to delete anything.
@@ -1191,7 +1191,7 @@ UINT __stdcall RemoveScheduledTasksCA(MSIHANDLE hInstall)
     // Get the pointer to the root task folder and delete the PowerToys subfolder.
     hr = pService->GetFolder(_bstr_t(L"\\"), &pRootFolder);
     ExitOnFailure(hr, "Cannot get Root Folder pointer: %x", hr);
-    hr = pRootFolder->DeleteFolder(_bstr_t(L"PowerToys"), 0);
+    hr = pRootFolder->DeleteFolder(_bstr_t(L"PowerToysLightSwitch"), 0);
     pRootFolder->Release();
     ExitOnFailure(hr, "Cannot delete the PowerToys folder: %x", hr);
 
@@ -1581,7 +1581,7 @@ UINT __stdcall CleanImageResizerRuntimeRegistryCA(MSIHANDLE hInstall)
             deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\SystemFileAssociations\\" + std::wstring(ext) + L"\\ShellEx\\ContextMenuHandlers\\ImageResizer");
         }
         // Sentinel
-        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToys\\ImageResizer");
+        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToysLightSwitch\\ImageResizer");
     }
     catch (...)
     {
@@ -1606,7 +1606,7 @@ UINT __stdcall CleanFileLocksmithRuntimeRegistryCA(MSIHANDLE hInstall)
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\CLSID\\" + std::wstring(CLSID_STR));
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\AllFileSystemObjects\\ShellEx\\ContextMenuHandlers\\FileLocksmithExt");
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\Drive\\ShellEx\\ContextMenuHandlers\\FileLocksmithExt");
-        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToys\\FileLocksmith");
+        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToysLightSwitch\\FileLocksmith");
     }
     catch (...)
     {
@@ -1630,7 +1630,7 @@ UINT __stdcall CleanPowerRenameRuntimeRegistryCA(MSIHANDLE hInstall)
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\CLSID\\" + std::wstring(CLSID_STR));
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\AllFileSystemObjects\\ShellEx\\ContextMenuHandlers\\PowerRenameExt");
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\Directory\\background\\ShellEx\\ContextMenuHandlers\\PowerRenameExt");
-        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToys\\PowerRename");
+        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToysLightSwitch\\PowerRename");
     }
     catch (...)
     {
@@ -1653,7 +1653,7 @@ UINT __stdcall CleanNewPlusRuntimeRegistryCA(MSIHANDLE hInstall)
         };
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\CLSID\\" + std::wstring(CLSID_STR));
         deleteKeyRecursive(HKEY_CURRENT_USER, L"Software\\Classes\\Directory\\background\\ShellEx\\ContextMenuHandlers\\NewPlusShellExtensionWin10");
-        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToys\\NewPlus");
+        RegDeleteTreeW(HKEY_CURRENT_USER, L"Software\\Microsoft\\PowerToysLightSwitch\\NewPlus");
     }
     catch (...)
     {
@@ -1665,152 +1665,106 @@ UINT __stdcall CleanNewPlusRuntimeRegistryCA(MSIHANDLE hInstall)
 
 UINT __stdcall TerminateProcessesCA(MSIHANDLE hInstall)
 {
-    HRESULT hr = S_OK;
-    UINT er = ERROR_SUCCESS;
-    hr = WcaInitialize(hInstall, "TerminateProcessesCA");
-
-    std::vector<DWORD> processes;
-    const size_t maxProcesses = 4096;
-    DWORD bytes = maxProcesses * sizeof(processes[0]);
-    processes.resize(maxProcesses);
-
-    if (!EnumProcesses(processes.data(), bytes, &bytes))
+    HRESULT hr = WcaInitialize(hInstall, "TerminateProcessesCA");
+    if (FAILED(hr))
     {
-        return 1;
+        return WcaFinalize(ERROR_INSTALL_FAILURE);
     }
-    processes.resize(bytes / sizeof(processes[0]));
 
-    // Retain old process names for upgrades.
-    // Preserve update coordinators (PowerToys.Update.exe, PowerToys.ActionRunner.exe,
-    // and action_runner.exe). Older implementations use these names for temporary
-    // processes waiting for this installer to finish.
-    static constexpr const wchar_t* processesToTerminate[] = {
-        L"PowerToys.PowerLauncher.exe",
-        L"PowerToys.Settings.exe",
-        L"PowerToys.AdvancedPaste.exe",
-        L"PowerToys.AdvancedPaste.Cli.exe",
-        L"PowerToys.Awake.exe",
-        L"PowerToys.FancyZones.exe",
-        L"PowerToys.FancyZonesEditor.exe",
-        L"FancyZonesCLI.exe",
-        L"PowerToys.FancyZones.CLI.exe",
-        L"PowerToys.FileLocksmithUI.exe",
-        L"FileLocksmithCLI.exe",
-        L"PowerToys.FileLocksmith.CLI.exe",
-        L"PowerToys.MouseJumpUI.exe",
-        L"PowerToys.MouseJump.WinUI3.exe",
-        L"PowerToys.ColorPickerUI.exe",
-        L"PowerToys.AlwaysOnTop.exe",
-        L"PowerToys.RegistryPreview.exe",
-        L"PowerToys.Hosts.exe",
-        L"PowerToys.PowerRename.exe",
-        L"PowerToys.ImageResizer.exe",
-        L"PowerToys.ImageResizerCLI.exe",
-        L"PowerToys.ImageResizer.CLI.exe",
-        L"PowerToys.LightSwitchService.exe",
-        // Also matches the installed shim PowerToys.LightSwitch.CLI.exe.
-        L"PowerToys.LightSwitch.Cli.exe",
-        L"PowerToys.PowerDisplay.exe",
-        // Also matches the installed shim PowerToys.PowerDisplay.CLI.exe.
-        L"PowerToys.PowerDisplay.Cli.exe",
-        // Also matches the installed shim PowerToys.Settings.CLI.exe.
-        L"PowerToys.Settings.Cli.exe",
-        L"PowerToys.GcodeThumbnailProvider.exe",
-        L"PowerToys.BgcodeThumbnailProvider.exe",
-        L"PowerToys.PdfThumbnailProvider.exe",
-        L"PowerToys.MonacoPreviewHandler.exe",
-        L"PowerToys.MarkdownPreviewHandler.exe",
-        L"PowerToys.StlThumbnailProvider.exe",
-        L"PowerToys.SvgThumbnailProvider.exe",
-        L"PowerToys.GcodePreviewHandler.exe",
-        L"PowerToys.BgcodePreviewHandler.exe",
-        L"PowerToys.QoiPreviewHandler.exe",
-        L"PowerToys.PdfPreviewHandler.exe",
-        L"PowerToys.QoiThumbnailProvider.exe",
-        L"PowerToys.SvgPreviewHandler.exe",
-        L"PowerToys.Peek.UI.exe",
-        L"PowerToys.MouseWithoutBorders.exe",
-        L"PowerToys.MouseWithoutBordersHelper.exe",
-        L"PowerToys.MouseWithoutBordersService.exe",
-        L"PowerToys.CropAndLock.exe",
-        L"PowerToys.EnvironmentVariables.exe",
-        L"PowerToys.QuickAccess.exe",
-        L"PowerToys.WorkspacesSnapshotTool.exe",
-        L"PowerToys.WorkspacesLauncher.exe",
-        L"PowerToys.WorkspacesCLI.exe",
-        L"PowerToys.Workspaces.CLI.exe",
-        L"PowerToys.WorkspacesLauncherUI.exe",
-        L"PowerToys.WorkspacesEditor.exe",
-        L"PowerToys.WorkspacesWindowArranger.exe",
-        L"Microsoft.CmdPal.UI.exe",
-        L"Microsoft.CmdPal.Ext.PowerToys.exe",
-        L"PowerToys.KeyboardManagerEditorUI.exe",
-        L"PowerToys.KeyboardManagerEditor.exe",
-        L"PowerToys.KeyboardManagerEngine.exe",
-        L"PowerToys.GrabAndMove.exe",
-        L"PowerToys.PowerAccent.exe",
-        L"PowerToys.PowerOCR.exe",
-        L"PowerToys.MeasureToolUI.exe",
-        L"PowerToys.ShortcutGuide.exe",
-        L"PowerToys.ShortcutGuide.IndexYmlGenerator.exe",
-        L"PowerToys.ZoomIt.exe",
-        L"PowerToys.DSC.exe",
-        L"PowerToys.BugReportTool.exe",
-        L"PowerToys.StylesReportTool.exe",
-        L"PowerToys.exe",
-    };
-
-    for (const auto procID : processes)
+    LPWSTR currentScope = nullptr;
+    hr = WcaGetProperty(L"InstallScope", &currentScope);
+    if (FAILED(hr) || !currentScope)
     {
-        if (!procID)
-        {
-            continue;
-        }
-        wchar_t processName[MAX_PATH] = L"<unknown>";
+        return WcaFinalize(ERROR_INSTALL_FAILURE);
+    }
 
-        HANDLE hProcess{OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ | PROCESS_TERMINATE, FALSE, procID)};
-        if (!hProcess)
+    try
+    {
+        auto installed = GetMsiPackageInstalledPath(std::wstring{ currentScope } == L"perUser");
+        if (!installed || installed->empty())
         {
-            continue;
+            return WcaFinalize(ERROR_SUCCESS);
         }
-        HMODULE hMod;
-        DWORD cbNeeded;
 
-        if (!EnumProcessModules(hProcess, &hMod, sizeof(hMod), &cbNeeded))
+        std::wstring root = std::filesystem::path(*installed).lexically_normal().wstring();
+        while (!root.empty() && (root.back() == L'\\' || root.back() == L'/'))
         {
-            CloseHandle(hProcess);
-            continue;
+            root.pop_back();
         }
-        GetModuleBaseNameW(hProcess, hMod, processName, sizeof(processName) / sizeof(wchar_t));
+        root += L'\\';
 
-        for (const auto processToTerminate : processesToTerminate)
+        static constexpr const wchar_t* processesToTerminate[] = {
+            L"PowerToys.Settings.exe",
+            L"PowerToys.LightSwitchService.exe",
+            L"PowerToys.LightSwitch.Cli.exe",
+            L"PowerToysLightSwitch.CLI.exe",
+            L"PowerToys.exe",
+        };
+
+        std::vector<DWORD> processes(4096);
+        DWORD bytes = static_cast<DWORD>(processes.size() * sizeof(processes[0]));
+        if (!EnumProcesses(processes.data(), &bytes, &bytes))
         {
-            if (_wcsicmp(processName, processToTerminate) == 0)
+            return WcaFinalize(ERROR_INSTALL_FAILURE);
+        }
+        processes.resize(bytes / sizeof(processes[0]));
+
+        for (const auto procID : processes)
+        {
+            if (!procID || procID == GetCurrentProcessId())
             {
-                const DWORD timeout = 500;
-                auto windowEnumerator = [](HWND hwnd, LPARAM procIDPtr) -> BOOL
-                {
-                    auto targetProcID = *reinterpret_cast<const DWORD *>(procIDPtr);
-                    DWORD windowProcID = 0;
-                    GetWindowThreadProcessId(hwnd, &windowProcID);
-                    if (windowProcID == targetProcID)
-                    {
-                        DWORD_PTR _{};
-                        SendMessageTimeoutA(hwnd, WM_CLOSE, 0, 0, SMTO_BLOCK, timeout, &_);
-                    }
-                    return TRUE;
-                };
-                EnumWindows(windowEnumerator, reinterpret_cast<LPARAM>(&procID));
-                Sleep(timeout);
-                TerminateProcess(hProcess, 0);
-                break;
+                continue;
             }
+            HANDLE hProcess{ OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_TERMINATE, FALSE, procID) };
+            if (!hProcess)
+            {
+                continue;
+            }
+
+            std::wstring processPath(32768, L'\0');
+            DWORD length = static_cast<DWORD>(processPath.size());
+            if (QueryFullProcessImageNameW(hProcess, 0, processPath.data(), &length))
+            {
+                processPath.resize(length);
+                const bool inInstallFolder = processPath.size() > root.size() &&
+                    CompareStringOrdinal(processPath.c_str(), static_cast<int>(root.size()), root.c_str(), static_cast<int>(root.size()), TRUE) == CSTR_EQUAL;
+                const std::wstring processName = std::filesystem::path(processPath).filename().wstring();
+                if (inInstallFolder)
+                {
+                    for (const auto processToTerminate : processesToTerminate)
+                    {
+                        if (_wcsicmp(processName.c_str(), processToTerminate) == 0)
+                        {
+                            const DWORD timeout = 500;
+                            auto windowEnumerator = [](HWND hwnd, LPARAM procIDPtr) -> BOOL
+                            {
+                                auto targetProcID = *reinterpret_cast<const DWORD*>(procIDPtr);
+                                DWORD windowProcID = 0;
+                                GetWindowThreadProcessId(hwnd, &windowProcID);
+                                if (windowProcID == targetProcID)
+                                {
+                                    DWORD_PTR _{};
+                                    SendMessageTimeoutA(hwnd, WM_CLOSE, 0, 0, SMTO_BLOCK, timeout, &_);
+                                }
+                                return TRUE;
+                            };
+                            EnumWindows(windowEnumerator, reinterpret_cast<LPARAM>(&procID));
+                            Sleep(timeout);
+                            TerminateProcess(hProcess, 0);
+                            break;
+                        }
+                    }
+                }
+            }
+            CloseHandle(hProcess);
         }
-        CloseHandle(hProcess);
+    }
+    catch (...)
+    {
+        return WcaFinalize(ERROR_INSTALL_FAILURE);
     }
 
-    er = SUCCEEDED(hr) ? ERROR_SUCCESS : ERROR_INSTALL_FAILURE;
-    return WcaFinalize(er);
+    return WcaFinalize(ERROR_SUCCESS);
 }
 
 UINT __stdcall SetBundleInstallLocationCA(MSIHANDLE hInstall)

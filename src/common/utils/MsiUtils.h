@@ -11,9 +11,9 @@
 
 namespace // Strings in this namespace should not be localized
 {
-    const inline wchar_t POWER_TOYS_UPGRADE_CODE[] = L"{42B84BF7-5FBF-473B-9C8B-049DC16F7708}";
-    const inline wchar_t POWER_TOYS_UPGRADE_CODE_USER[] = L"{D8B559DB-4C98-487A-A33F-50A8EEE42726}";
-    const inline wchar_t POWERTOYS_EXE_COMPONENT[] = L"{A2C66D91-3485-4D00-B04D-91844E6B345B}";
+    const inline wchar_t POWER_TOYS_UPGRADE_CODE[] = L"{944839B0-EB1B-503C-A1BF-8CA5AD38B38A}";
+    const inline wchar_t POWER_TOYS_UPGRADE_CODE_USER[] = L"{A281ED0E-7BBA-598D-A9C5-3C5A5215AB6F}";
+    const inline wchar_t POWERTOYS_EXE_COMPONENT[] = L"{4A426AB1-A4D0-5E29-BB97-66F461FFD965}";
 }
 
 std::optional<std::wstring> GetMsiPackageInstalledPath(bool perUser)

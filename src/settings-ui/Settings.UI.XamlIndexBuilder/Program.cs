@@ -23,7 +23,6 @@ namespace Microsoft.PowerToys.Tools.XamlIndexBuilder
         // Key: panel file base name (without .xaml), Value: owning page base name
         private static readonly Dictionary<string, string> PanelPageMapping = new(StringComparer.OrdinalIgnoreCase)
         {
-            { "MouseJumpPanel", "MouseUtilsPage" },
         };
 
         private static JsonSerializerOptions serializeOption = new()
@@ -112,10 +111,7 @@ namespace Microsoft.PowerToys.Tools.XamlIndexBuilder
                 // even if future logic excludes them or they live outside typical scan patterns.
                 // Add future files to the ExplicitExtraXamlFiles array below.
                 // -----------------------------------------------------------------------------
-                string[] explicitExtraXamlFiles = new[]
-                {
-                    "MouseJumpPanel.xaml", // Mouse Jump settings panel
-                };
+                string[] explicitExtraXamlFiles = Array.Empty<string>();
 
                 foreach (var extraFileName in explicitExtraXamlFiles)
                 {

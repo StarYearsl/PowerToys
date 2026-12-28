@@ -42,7 +42,7 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         public bool IsPrerelease { get; set; }
 
         // Non-localizable strings: Files
-        public const string SettingsFilePath = "\\Microsoft\\PowerToys\\";
+        public const string SettingsFilePath = "\\Microsoft\\PowerToysLightSwitch\\";
         public const string SettingsFile = "UpdateState.json";
 
         public string NewVersion

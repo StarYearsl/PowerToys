@@ -14,8 +14,6 @@ using ManagedCommon;
 using Microsoft.PowerToys.Settings.UI.Helpers;
 using Microsoft.PowerToys.Settings.UI.Library;
 using Microsoft.PowerToys.Settings.UI.Library.Telemetry.Events;
-using Microsoft.PowerToys.Settings.UI.OOBE.Enums;
-using Microsoft.PowerToys.Settings.UI.OOBE.ViewModel;
 using Microsoft.PowerToys.Settings.UI.SerializationContext;
 using Microsoft.PowerToys.Settings.UI.Services;
 using Microsoft.PowerToys.Settings.UI.SettingsXAML.Controls.Dashboard;
@@ -32,15 +30,7 @@ namespace Microsoft.PowerToys.Settings.UI
 {
     public partial class App : Application
     {
-        public static OobeShellViewModel OobeShellViewModel { get; } = new();
-
-        private OobeWindow oobeWindow;
-
-        private ScoobeWindow scoobeWindow;
-
         private ShortcutConflictWindow shortcutConflictWindow;
-
-        private PowerAccentReferenceGuideWindow powerAccentReferenceGuideWindow;
 
         private enum Arguments
         {
@@ -74,7 +64,7 @@ namespace Microsoft.PowerToys.Settings.UI
 
         public bool ShowScoobe { get; set; }
 
-        public Type StartupPage { get; set; } = typeof(Views.DashboardPage);
+        public Type StartupPage { get; set; } = typeof(Views.LightSwitchPage);
 
         public static Action<string> IPCMessageReceivedCallback { get; set; }
 
@@ -253,32 +243,13 @@ namespace Microsoft.PowerToys.Settings.UI
                 return 0;
             });
 
-            if (!ShowOobe && !ShowScoobe)
-            {
-                settingsWindow = CreateMainWindow();
-                settingsWindow.Activate();
-                settingsWindow.NavigateToSection(StartupPage);
+            settingsWindow = CreateMainWindow();
+            settingsWindow.Activate();
+            settingsWindow.NavigateToSection(StartupPage);
 
-                // https://github.com/microsoft/microsoft-ui-xaml/issues/7595 - Activate doesn't bring window to the foreground
-                // Need to call SetForegroundWindow to actually gain focus.
-                WindowHelpers.BringToForeground(settingsWindow.GetWindowHandle());
-            }
-            else
-            {
-                // Create the Settings window hidden so that it's fully initialized and
-                // it will be ready to receive the notification if the user opens
-                // the Settings from the tray icon.
-                settingsWindow = CreateMainWindow(createHidden: true);
-
-                if (ShowOobe)
-                {
-                    OpenOobe();
-                }
-                else if (ShowScoobe)
-                {
-                    OpenScoobe();
-                }
-            }
+            // https://github.com/microsoft/microsoft-ui-xaml/issues/7595 - Activate doesn't bring window to the foreground
+            // Use SetForegroundWindow to actually gain focus.
+            WindowHelpers.BringToForeground(settingsWindow.GetWindowHandle());
         }
 
         /// <summary>
@@ -376,51 +347,17 @@ namespace Microsoft.PowerToys.Settings.UI
         public static bool IsSecondaryWindowOpen()
         {
             var app = (App)Current;
-            return app.oobeWindow != null || app.scoobeWindow != null || app.shortcutConflictWindow != null || app.powerAccentReferenceGuideWindow != null;
+            return app.shortcutConflictWindow != null;
         }
 
         public void OpenScoobe()
         {
-            PowerToysTelemetry.Log.WriteEvent(new ScoobeStartedEvent());
-
-            if (scoobeWindow == null)
-            {
-                scoobeWindow = new ScoobeWindow();
-
-                scoobeWindow.Closed += (_, _) =>
-                {
-                    scoobeWindow = null;
-                    settingsWindow?.CloseHiddenWindow();
-                };
-
-                scoobeWindow.Activate();
-            }
-            else
-            {
-                WindowHelpers.BringToForeground(scoobeWindow.GetWindowHandle());
-            }
+            OpenSettingsWindow(typeof(LightSwitchPage));
         }
 
         public void OpenOobe()
         {
-            PowerToysTelemetry.Log.WriteEvent(new OobeStartedEvent());
-
-            if (oobeWindow == null)
-            {
-                oobeWindow = new OobeWindow();
-
-                oobeWindow.Closed += (_, _) =>
-                {
-                    oobeWindow = null;
-                    settingsWindow?.CloseHiddenWindow();
-                };
-
-                oobeWindow.Activate();
-            }
-            else
-            {
-                WindowHelpers.BringToForeground(oobeWindow.GetWindowHandle());
-            }
+            OpenSettingsWindow(typeof(LightSwitchPage));
         }
 
         public void OpenShortcutConflictWindow()
@@ -443,71 +380,13 @@ namespace Microsoft.PowerToys.Settings.UI
             }
         }
 
-        public void OpenPowerAccentReferenceGuideWindow(string[] selectedLanguageCodes)
-        {
-            if (powerAccentReferenceGuideWindow == null)
-            {
-                powerAccentReferenceGuideWindow = new PowerAccentReferenceGuideWindow(selectedLanguageCodes);
-
-                powerAccentReferenceGuideWindow.Closed += (_, _) =>
-                {
-                    powerAccentReferenceGuideWindow = null;
-                    settingsWindow?.CloseHiddenWindow();
-                };
-
-                powerAccentReferenceGuideWindow.Activate();
-            }
-            else
-            {
-                WindowHelpers.BringToForeground(powerAccentReferenceGuideWindow.GetWindowHandle());
-            }
-        }
-
         public static Type GetPage(string settingWindow)
         {
-            switch (settingWindow)
+            return settingWindow switch
             {
-                case "Dashboard": return typeof(DashboardPage);
-                case "Overview": return typeof(GeneralPage);
-                case "AdvancedPaste": return typeof(AdvancedPastePage);
-                case "AltWindowCycle": return typeof(AltWindowCyclePage);
-                case "AlwaysOnTop": return typeof(AlwaysOnTopPage);
-                case "Awake": return typeof(AwakePage);
-                case "CmdNotFound": return typeof(CmdNotFoundPage);
-                case "ColorPicker": return typeof(ColorPickerPage);
-                case "LightSwitch": return typeof(LightSwitchPage);
-                case "FancyZones": return typeof(FancyZonesPage);
-                case "FileLocksmith": return typeof(FileLocksmithPage);
-                case "Run": return typeof(PowerLauncherPage);
-                case "ImageResizer": return typeof(ImageResizerPage);
-                case "KBM": return typeof(KeyboardManagerPage);
-                case "MouseUtils": return typeof(MouseUtilsPage);
-                case "MouseWithoutBorders": return typeof(MouseWithoutBordersPage);
-                case "Peek": return typeof(PeekPage);
-                case "PowerAccent": return typeof(PowerAccentPage);
-                case "PowerDisplay": return typeof(PowerDisplayPage);
-                case "PowerLauncher": return typeof(PowerLauncherPage);
-                case "PowerPreview": return typeof(PowerPreviewPage);
-                case "PowerRename": return typeof(PowerRenamePage);
-                case "QuickAccent": return typeof(PowerAccentPage);
-                case "FileExplorer": return typeof(PowerPreviewPage);
-                case "ShortcutGuide": return typeof(ShortcutGuidePage);
-                case "PowerOcr": return typeof(PowerOcrPage);
-                case "MeasureTool": return typeof(MeasureToolPage);
-                case "Hosts": return typeof(HostsPage);
-                case "RegistryPreview": return typeof(RegistryPreviewPage);
-                case "CropAndLock": return typeof(CropAndLockPage);
-                case "EnvironmentVariables": return typeof(EnvironmentVariablesPage);
-                case "NewPlus": return typeof(NewPlusPage);
-                case "Workspaces": return typeof(WorkspacesPage);
-                case "CmdPal": return typeof(CmdPalPage);
-                case "ZoomIt": return typeof(ZoomItPage);
-                case "GrabAndMove": return typeof(GrabAndMovePage);
-                default:
-                    // Fallback to Dashboard
-                    Debug.Assert(false, "Unexpected SettingsWindow argument value");
-                    return typeof(DashboardPage);
-            }
+                "Overview" or "General" => typeof(GeneralPage),
+                _ => typeof(LightSwitchPage),
+            };
         }
     }
 }

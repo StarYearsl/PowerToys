@@ -127,7 +127,7 @@ public:
         LoggerHelpers::init_logger(L"LightSwitch", L"ModuleInterface", LogSettings::lightSwitchLoggerName);
 
         m_toggle_request_semaphore = CreateSemaphoreW(nullptr, 0, LONG_MAX, LIGHT_SWITCH_TOGGLE_REQUEST_SEMAPHORE);
-        m_toggle_event_handle = CreateDefaultEvent(L"Local\\PowerToys-LightSwitch-ToggleEvent-d8dc2f29-8c94-4ca1-8c5f-3e2b1e3c4f5a");
+        m_toggle_event_handle = CreateDefaultEvent(L"Local\\PTLS_PowerToys-LightSwitch-ToggleEvent-d8dc2f29-8c94-4ca1-8c5f-3e2b1e3c4f5a");
 
         init_settings();
     };
@@ -399,7 +399,7 @@ public:
     // Returns whether the PowerToys should be enabled by default
     virtual bool is_enabled_by_default() const override
     {
-        return false;
+        return true;
     }
 
     void parse_hotkey(PowerToysSettings::PowerToyValues& settings)

@@ -88,7 +88,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             NavigationService.Navigated += Frame_Navigated;
             this.navigationView.BackRequested += OnBackRequested;
             var topLevelItems = navigationView.MenuItems.OfType<NavigationViewItem>();
-            _moduleNavViewItems = topLevelItems.SelectMany(menuItem => menuItem.MenuItems.OfType<NavigationViewItem>()).ToArray();
+            _moduleNavViewItems = topLevelItems.Where(menuItem => menuItem.Name == "LightSwitchNavigationItem").ToArray();
             _fullListOfNavViewItems = topLevelItems.Union(_moduleNavViewItems).ToArray();
         }
 

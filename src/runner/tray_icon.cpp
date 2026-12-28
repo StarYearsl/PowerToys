@@ -133,7 +133,7 @@ void change_menu_item_text(const UINT item_id, wchar_t* new_text)
 
 void open_quick_access_flyout_window()
 {
-    QuickAccessHost::show();
+    open_settings_window(std::wstring{ L"LightSwitch" });
 }
 
 void handle_tray_command(HWND window, const WPARAM command_id, LPARAM lparam)
@@ -485,8 +485,7 @@ void start_tray_icon(bool isProcessElevated, bool theme_adaptive)
     auto h_instance = reinterpret_cast<HINSTANCE>(&__ImageBase);
 
     // Check if an update is available at startup
-    auto state = UpdateState::read();
-    update_available = (state.state == UpdateState::readyToDownload || state.state == UpdateState::readyToInstall);
+    update_available = false;
 
     HICON const icon = theme_adaptive
                            ? get_icon(ThemeHelpers::GetSystemTheme())

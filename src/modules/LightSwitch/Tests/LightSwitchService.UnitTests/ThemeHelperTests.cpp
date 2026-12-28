@@ -22,7 +22,7 @@ namespace LightSwitchServiceUnitTests
             TemporaryRegistryKey()
             {
                 static std::atomic<unsigned long> sequence{ 0 };
-                path = L"Software\\Microsoft\\PowerToys\\LightSwitchUnitTests\\" + std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(++sequence);
+                path = L"Software\\Microsoft\\PowerToysLightSwitch\\LightSwitchUnitTests\\" + std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(++sequence);
                 Assert::AreEqual<LSTATUS>(ERROR_SUCCESS, RegCreateKeyExW(HKEY_CURRENT_USER, path.c_str(), 0, nullptr, 0, KEY_QUERY_VALUE | KEY_SET_VALUE, nullptr, &key, nullptr));
             }
             ~TemporaryRegistryKey()

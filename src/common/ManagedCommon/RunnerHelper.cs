@@ -100,7 +100,9 @@ namespace ManagedCommon
                     continue;
                 }
 
-                if (System.IO.Path.GetFileName(name.ToString()) == PowerToysRunnerProcessName)
+                var installPath = PowerToysPathResolver.GetPowerToysInstallPath();
+                if (installPath != null &&
+                    string.Equals(name.ToString(), System.IO.Path.Combine(installPath, PowerToysRunnerProcessName), StringComparison.OrdinalIgnoreCase))
                 {
                     runnerHandle = hProcess;
                     break;

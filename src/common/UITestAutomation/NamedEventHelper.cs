@@ -17,22 +17,22 @@ namespace Microsoft.PowerToys.UITest;
 public static class NamedEventHelper
 {
     /// <summary>Toggles the FancyZones layout editor open/closed.</summary>
-    public const string FancyZonesEditorToggle = @"Local\FancyZones-ToggleEditorEvent-1e174338-06a3-472b-874d-073b21c62f14";
+    public const string FancyZonesEditorToggle = @"Local\PTLS_FancyZones-ToggleEditorEvent-1e174338-06a3-472b-874d-073b21c62f14";
 
     /// <summary>Triggers Find My Mouse.</summary>
-    public const string FindMyMouseTrigger = @"Local\FindMyMouseTriggerEvent-5a9dc5f4-1c74-4f2f-a66f-1b9b6a2f9b23";
+    public const string FindMyMouseTrigger = @"Local\PTLS_FindMyMouseTriggerEvent-5a9dc5f4-1c74-4f2f-a66f-1b9b6a2f9b23";
 
     /// <summary>Toggles Mouse Highlighter.</summary>
-    public const string MouseHighlighterToggle = @"Local\MouseHighlighterTriggerEvent-1e3c9c3d-3fdf-4f9a-9a52-31c9b3c3a8f4";
+    public const string MouseHighlighterToggle = @"Local\PTLS_MouseHighlighterTriggerEvent-1e3c9c3d-3fdf-4f9a-9a52-31c9b3c3a8f4";
 
     /// <summary>Toggles Mouse Pointer Crosshairs.</summary>
-    public const string MouseCrosshairsToggle = @"Local\MouseCrosshairsTriggerEvent-0d4c7f92-0a5c-4f5c-b64b-8a2a2f7e0b21";
+    public const string MouseCrosshairsToggle = @"Local\PTLS_MouseCrosshairsTriggerEvent-0d4c7f92-0a5c-4f5c-b64b-8a2a2f7e0b21";
 
     /// <summary>Shows the Mouse Jump preview.</summary>
-    public const string MouseJumpShowPreview = @"Local\MouseJumpEvent-aa0be051-3396-4976-b7ba-1a9cc7d236a5";
+    public const string MouseJumpShowPreview = @"Local\PTLS_MouseJumpEvent-aa0be051-3396-4976-b7ba-1a9cc7d236a5";
 
     /// <summary>Toggles Cursor Wrap.</summary>
-    public const string CursorWrapToggle = @"Local\CursorWrapTriggerEvent-1f8452b5-4e6e-45b3-8b09-13f14a5900c9";
+    public const string CursorWrapToggle = @"Local\PTLS_CursorWrapTriggerEvent-1f8452b5-4e6e-45b3-8b09-13f14a5900c9";
 
     /// <summary>Set an existing named event. Returns false when no module currently owns it.</summary>
     public static bool TrySignal(string name)

@@ -17,7 +17,7 @@ namespace runtime_shell_ext
     {
         // Mandatory
         std::wstring clsid;                 // e.g. {GUID}
-        std::wstring sentinelKey;           // e.g. Software\\Microsoft\\PowerToys\\ModuleName
+        std::wstring sentinelKey;           // e.g. Software\\Microsoft\\PowerToysLightSwitch\\ModuleName
         std::wstring sentinelValue;         // e.g. ContextMenuRegistered
         std::vector<std::wstring> dllFileCandidates; // relative filenames (pick first existing)
         std::vector<std::wstring> contextMenuHandlerKeyPaths; // full HKCU relative paths where default value = CLSID

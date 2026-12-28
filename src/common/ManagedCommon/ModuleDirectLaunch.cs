@@ -26,7 +26,7 @@ namespace ManagedCommon
 
         private static readonly Lazy<uint> ActivationMessage = new(() =>
         {
-            uint message = NativeMethods.RegisterWindowMessage("PowerToys.ModuleDirectLaunch.Activate.{A67DB371-3126-4971-AB0A-890AC93A1CD0}");
+            uint message = NativeMethods.RegisterWindowMessage("PowerToysLightSwitch.ModuleDirectLaunch.Activate.{A67DB371-3126-4971-AB0A-890AC93A1CD0}");
             return message != 0 ? message : throw new Win32Exception(Marshal.GetLastWin32Error());
         });
 
@@ -244,7 +244,7 @@ namespace ManagedCommon
             Path.Combine(GetPowerToysSettingsFolder(), moduleKey, "settings.json");
 
         private static string GetPowerToysSettingsFolder() =>
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "PowerToys");
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "PowerToysLightSwitch");
 
         private static string ReadSettings(string path)
         {

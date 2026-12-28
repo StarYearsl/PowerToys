@@ -288,14 +288,12 @@ namespace Microsoft.PowerToys.Settings.UI.Views
             }
         }
 
-        private async void LightSwitchPage_Loaded(object sender, RoutedEventArgs e)
+        private void LightSwitchPage_Loaded(object sender, RoutedEventArgs e)
         {
             if (Volatile.Read(ref this.disposed) != 0)
             {
                 return;
             }
-
-            await ViewModel.InitializeProfilesAsync();
 
             if (Volatile.Read(ref this.disposed) != 0)
             {
@@ -739,11 +737,6 @@ namespace Microsoft.PowerToys.Settings.UI.Views
                 this.TimelineCard.Visibility = Visibility.Collapsed;
                 this.LocationWarningBar.Visibility = Visibility.Visible;
             }
-        }
-
-        private void NavigatePowerDisplaySettings_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
-        {
-            ShellPage.Navigate(typeof(PowerDisplayPage));
         }
 
         internal enum GeoLocationErrorKind

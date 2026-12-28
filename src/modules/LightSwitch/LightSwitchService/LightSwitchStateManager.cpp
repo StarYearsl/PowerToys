@@ -479,8 +479,6 @@ void LightSwitchStateManager::NotifyAppliedThemeLocked(const LightSwitchConfig& 
         return;
     if (_dependencies.notifyThemeChanged)
         _dependencies.notifyThemeChanged(*theme);
-    else
-        NotifyPowerDisplayThemeChanged(*theme);
 }
 
 ThemeCommandResult LightSwitchStateManager::SetTheme(bool light)
@@ -630,39 +628,5 @@ void LightSwitchStateManager::DetectExternalThemeChangeLocked(const LightSwitchC
         if (HasObservedThemeChange(snapshot, _lastObservedSystemTheme, _lastObservedAppsTheme))
             _pendingThemeNotification = scheduledLight;
         RecordThemeObservationsLocked(snapshot);
-    }
-}
-// Notify PowerDisplay that LightSwitch applied a new theme.
-void LightSwitchStateManager::NotifyPowerDisplayThemeChanged(bool isLight)
-{
-    try
-    {
-        // The event carries only the resulting theme. PowerDisplay owns profile
-        // enablement, reference validation, and application.
-        const wchar_t* eventName = isLight ? CommonSharedConstants::LIGHT_SWITCH_LIGHT_THEME_EVENT : CommonSharedConstants::LIGHT_SWITCH_DARK_THEME_EVENT;
-
-        Logger::info(L"[LightSwitchStateManager] Notifying PowerDisplay about theme change (isLight: {})", isLight);
-
-        HANDLE hThemeEvent = CreateEventW(nullptr, FALSE, FALSE, eventName);
-        if (!hThemeEvent)
-        {
-            Logger::warn(L"[LightSwitchStateManager] Failed to create theme event (error: {})", GetLastError());
-            return;
-        }
-
-        if (!SetEvent(hThemeEvent))
-        {
-            Logger::warn(L"[LightSwitchStateManager] Failed to signal theme event '{}' (error: {})", eventName, GetLastError());
-        }
-        else
-        {
-            Logger::info(L"[LightSwitchStateManager] Theme event signaled to PowerDisplay: {}", eventName);
-        }
-
-        CloseHandle(hThemeEvent);
-    }
-    catch (...)
-    {
-        Logger::error(L"[LightSwitchStateManager] Failed to notify PowerDisplay");
     }
 }

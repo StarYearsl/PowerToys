@@ -13,7 +13,7 @@ namespace Microsoft.PowerToys.Settings.UI.Helpers
 {
     internal sealed class WindowHelper
     {
-        private static string _placementPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\PowerToys\settings-placement.json");
+        private static string _placementPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\PowerToysLightSwitch\settings-placement.json");
 
         public static WINDOWPLACEMENT DeserializePlacementOrDefault(IntPtr handle)
         {

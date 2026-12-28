@@ -93,10 +93,6 @@ namespace Microsoft.PowerToys.Settings.UI.Views
         private void GeneralPage_Loaded(object sender, RoutedEventArgs e)
         {
             ViewModel.OnPageLoaded();
-            if (SharedUpdateViewModel.CurrentUpdateUIState != UpdateViewModel.UpdateUIState.UpToDate)
-            {
-                SharedUpdateViewModel.RequestActivity();
-            }
         }
 
         private void OpenColorsSettings_Click(object sender, RoutedEventArgs e)
@@ -109,11 +105,6 @@ namespace Microsoft.PowerToys.Settings.UI.Views
             {
                 Logger.LogError("Error while trying to open the system color settings", ex);
             }
-        }
-
-        private void ReleaseNotesButton_Click(object sender, RoutedEventArgs e)
-        {
-            ((App)App.Current)!.OpenScoobe();
         }
 
         private void OpenDiagnosticsAndFeedbackSettings_Click(object sender, RoutedEventArgs e)

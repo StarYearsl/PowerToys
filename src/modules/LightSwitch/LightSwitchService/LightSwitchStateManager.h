@@ -93,5 +93,4 @@ private:
     ThemeCommandResult CompleteCommandLocked(const LightSwitchConfig& config, const wchar_t* errorCode = L"", const std::wstring& message = L"");
     ThemeCommandResult CompleteCommandLocked(StatusSnapshot snapshot, const wchar_t* errorCode = L"", const std::wstring& message = L"");
     bool CoordinatesAreValid(const std::wstring& lat, const std::wstring& lon);
-    void NotifyPowerDisplayThemeChanged(bool isLight);
 };
