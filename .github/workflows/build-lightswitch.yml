@@ -47,6 +47,7 @@ jobs:
           dotnet --version
 
       - name: Build application
+        id: application
         run: |
           $buildCommand = @'
           . .\tools\build\build-common.ps1
@@ -68,8 +69,22 @@ jobs:
           Copy-Item LICENSE, NOTICE.md, README.md x64\Release\
           $dest = Join-Path $env:RUNNER_TEMP 'portable'
           New-Item -ItemType Directory -Force $dest | Out-Null
-          & 7z a -tzip "$dest\PowerToysLightSwitch-x64-portable.zip" .\x64\Release\* -mx=5 -xr!*.pdb -bso0
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Type -AssemblyName System.IO.Compression
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $root = (Resolve-Path .\x64\Release).Path
+          $zipPath = Join-Path $dest 'PowerToysLightSwitch-x64-portable.zip'
+          $stream = [System.IO.File]::Create($zipPath)
+          $zip = [System.IO.Compression.ZipArchive]::new($stream, [System.IO.Compression.ZipArchiveMode]::Create)
+          try {
+            foreach ($file in [System.IO.Directory]::EnumerateFiles($root, '*', [System.IO.SearchOption]::AllDirectories)) {
+              if ([System.IO.Path]::GetExtension($file) -eq '.pdb') { continue }
+              $entry = [System.IO.Path]::GetRelativePath($root, $file).Replace('\', '/')
+              [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file, $entry, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null
+            }
+          } finally {
+            $zip.Dispose()
+            $stream.Dispose()
+          }
 
       - name: Upload portable application
         uses: actions/upload-artifact@v7
@@ -81,11 +96,14 @@ jobs:
           retention-days: 14
 
       - name: Build installer
+        id: installer
+        if: ${{ !cancelled() && steps.application.outcome == 'success' }}
         run: |
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\build\build-installer.ps1 -Platform x64 -Configuration Release -PerUser true -SkipBuild -Force
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload installer
+        if: ${{ !cancelled() && steps.installer.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: PowerToysLightSwitch-x64-installer
