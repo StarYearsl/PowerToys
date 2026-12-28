@@ -1,0 +1,107 @@
+name: Build Light Switch
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - lightswitch-only
+    paths:
+      - .github/workflows/build-lightswitch.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-lightswitch-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 120
+    steps:
+      - name: Enable long paths
+        run: |
+          git config --global core.longpaths true
+          New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force | Out-Null
+
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Set up vcpkg
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.Vcpkg -property installationPath
+          if (-not $vs) { throw 'Visual Studio vcpkg component not found.' }
+          $vcpkg = Join-Path $vs 'VC\vcpkg'
+          "VCPKG_ROOT=$vcpkg" | Add-Content $env:GITHUB_ENV
+          "VCPKG_DISABLE_METRICS=1" | Add-Content $env:GITHUB_ENV
+          dotnet --version
+
+      - name: Build application
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\build\build.ps1 -Platform x64 -Configuration Release '/p:BuildTests=false' '/p:CIBuild=true' '/p:IsPipeline=true'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($file in 'PowerToys.exe', 'PowerToys.LightSwitchModuleInterface.dll', 'WinUI3Apps\PowerToys.Settings.exe') {
+            if (-not (Test-Path "x64\Release\$file")) { throw "Missing build output: $file" }
+          }
+
+      - name: Package portable application
+        run: |
+          Copy-Item LICENSE, NOTICE.md, README.md x64\Release\
+          $dest = Join-Path $env:RUNNER_TEMP 'portable'
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          & 7z a -tzip "$dest\PowerToysLightSwitch-x64-portable.zip" .\x64\Release\* -mx=5 -xr!*.pdb -bso0
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload portable application
+        uses: actions/upload-artifact@v7
+        with:
+          name: PowerToysLightSwitch-x64-portable
+          path: ${{ runner.temp }}/portable/PowerToysLightSwitch-x64-portable.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Build installer
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\build\build-installer.ps1 -Platform x64 -Configuration Release -PerUser true -SkipBuild -Force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: PowerToysLightSwitch-x64-installer
+          path: installer/PowerToysSetupVNext/x64/Release/UserSetup/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Collect build errors
+        if: failure()
+        run: |
+          $dest = Join-Path $env:RUNNER_TEMP 'build-errors'
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          if (Test-Path artifacts\logs) {
+            Get-ChildItem artifacts\logs -Recurse -Filter *.errors.log | ForEach-Object {
+              Copy-Item $_.FullName (Join-Path $dest ($_.Directory.Name + '-' + $_.Name))
+              Write-Host "===== $($_.FullName)"
+              Get-Content $_.FullName -Tail 150 | Where-Object { $_ -match 'error|Error|ERROR' } | Select-Object -Unique -First 100
+            }
+          }
+
+      - name: Upload build errors
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-errors
+          path: ${{ runner.temp }}/build-errors/
+          if-no-files-found: ignore
+          retention-days: 7
