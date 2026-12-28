@@ -63,7 +63,8 @@ public static class SettingsConfigHelper
     /// <summary>Root of the per-user PowerToys settings: <c>%LocalAppData%\Microsoft\PowerToysLightSwitch</c>.</summary>
     public static string PowerToysSettingsRoot => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "Microsoft", "PowerToysLightSwitch");
+        "Microsoft",
+        "PowerToysLightSwitch");
 
     private static string GlobalSettingsPath => Path.Combine(PowerToysSettingsRoot, "settings.json");
 

@@ -32,11 +32,14 @@ public sealed class SetAdditionalSettingsCommandLineCommand
 
     private struct AdditionalPropertyInfo
     {
+        // The Light Switch-only build does not register additional command-line properties.
+#pragma warning disable CS0649
         // A path to the property starting from the root module Settings object in the following format: "RootPropertyA.NestedPropertyB[...]"
         public string PropertyPath;
 
         // Property Type hint so we know how to handle it
         public JsonValueKind PropertyType;
+#pragma warning restore CS0649
     }
 
     private static readonly Dictionary<string, AdditionalPropertyInfo> SupportedAdditionalPropertiesInfoForModules = new Dictionary<string, AdditionalPropertyInfo>();

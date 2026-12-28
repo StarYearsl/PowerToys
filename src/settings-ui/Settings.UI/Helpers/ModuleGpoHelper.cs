@@ -59,6 +59,5 @@ namespace Microsoft.PowerToys.Settings.UI.Helpers
         {
             return moduleType == ModuleType.GeneralSettings ? typeof(GeneralPage) : typeof(LightSwitchPage);
         }
-
     }
 }

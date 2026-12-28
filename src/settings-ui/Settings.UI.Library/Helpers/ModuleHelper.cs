@@ -66,6 +66,5 @@ namespace Microsoft.PowerToys.Settings.UI.Library.Helpers
         {
             return moduleType == ModuleType.LightSwitch ? LightSwitchSettings.ModuleName : moduleType.ToString();
         }
-
     }
 }
