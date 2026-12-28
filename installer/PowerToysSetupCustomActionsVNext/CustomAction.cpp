@@ -1703,7 +1703,7 @@ UINT __stdcall TerminateProcessesCA(MSIHANDLE hInstall)
 
         std::vector<DWORD> processes(4096);
         DWORD bytes = static_cast<DWORD>(processes.size() * sizeof(processes[0]));
-        if (!EnumProcesses(processes.data(), &bytes, &bytes))
+        if (!EnumProcesses(processes.data(), bytes, &bytes))
         {
             return WcaFinalize(ERROR_INSTALL_FAILURE);
         }
