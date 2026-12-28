@@ -318,9 +318,6 @@ namespace Microsoft.PowerToys.Settings.UI.Views
             }
         }
 
-
-
-
         private void NavigationView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
         {
             if (args.SelectedItem is NavigationViewItem selectedItem)
