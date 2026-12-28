@@ -104,7 +104,7 @@ PowertoyModule* load_known_module(const std::wstring& key, [[maybe_unused]] bool
     if (showLoadError)
     {
         const std::wstring message = L"Failed to load " + std::wstring(path);
-        MessageBoxW(nullptr, message.c_str(), L"PowerToys", MB_OK | MB_ICONERROR);
+        MessageBoxW(nullptr, message.c_str(), L"PowerToys Light Switch", MB_OK | MB_ICONERROR);
     }
 #endif
     return nullptr;

@@ -42,16 +42,16 @@
       <util:ProductSearch Id="SearchInstalledPowerToysUserVersion" Variable="DetectedPowerToysUserVersion" UpgradeCode="A281ED0E-7BBA-598D-A9C5-3C5A5215AB6F" Result="version" />
 
       <?if $(var.PerUser) = "true" ?>
-        <bal:Condition Message="PowerToys is already installed on this system for all users. We recommend first uninstalling that version before installing this one." Condition="MinimumVersion &gt;= DetectedPowerToysVersion OR WixBundleInstalled" />
-        <bal:Condition Message="The same or later version of PowerToys is already installed." Condition="TargetPowerToysVersion &gt;= DetectedPowerToysUserVersion OR WixBundleInstalled" />
+        <bal:Condition Message="此电脑已为所有用户安装了 PowerToys Light Switch。建议先卸载该版本，再安装当前版本。" Condition="MinimumVersion &gt;= DetectedPowerToysVersion OR WixBundleInstalled" />
+        <bal:Condition Message="已安装相同或更高版本的 PowerToys Light Switch。" Condition="TargetPowerToysVersion &gt;= DetectedPowerToysUserVersion OR WixBundleInstalled" />
       <?else?>
-        <bal:Condition Message="PowerToys is already installed on this system for current user. We recommend first uninstalling that version before installing this one." Condition="MinimumVersion &gt;= DetectedPowerToysUserVersion OR WixBundleInstalled" />
-        <bal:Condition Message="A later version of PowerToys is already installed." Condition="TargetPowerToysVersion &gt;= DetectedPowerToysVersion OR WixBundleInstalled" />
+        <bal:Condition Message="此电脑已为当前用户安装了 PowerToys Light Switch。建议先卸载该版本，再安装当前版本。" Condition="MinimumVersion &gt;= DetectedPowerToysUserVersion OR WixBundleInstalled" />
+        <bal:Condition Message="已安装更高版本的 PowerToys Light Switch。" Condition="TargetPowerToysVersion &gt;= DetectedPowerToysVersion OR WixBundleInstalled" />
       <?endif?>
 
       <Variable Name="DetectedWindowsBuildNumber" Type="version" Value="0" />
       <util:RegistrySearch Id="SearchWindowsBuildNumber" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Value="CurrentBuildNumber" Result="value" Variable="DetectedWindowsBuildNumber" />
-      <bal:Condition Message="This application is only supported on Windows 10 version v2004 (build 19041) or higher." Condition="DetectedWindowsBuildNumber &gt;= 19041 OR WixBundleInstalled" />
+      <bal:Condition Message="此应用仅支持 Windows 10 版本 2004（内部版本 19041）或更高版本。" Condition="DetectedWindowsBuildNumber &gt;= 19041 OR WixBundleInstalled" />
     
         <Chain>
             <ExePackage DisplayName="Microsoft Edge WebView2" Name="MicrosoftEdgeWebview2Setup.exe" Compressed="yes" Id="WebView2" DetectCondition="HasWebView2PerMachine OR HasWebView2PerUser" SourceFile="WebView2\MicrosoftEdgeWebview2Setup.exe" Permanent="yes" PerMachine="$(var.PerMachineYesNo)" InstallArguments="/silent /install" RepairArguments="/repair /passive" UninstallArguments="/silent /uninstall">

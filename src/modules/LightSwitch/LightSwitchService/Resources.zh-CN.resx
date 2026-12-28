@@ -1,0 +1,171 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="REQUEST_ENVELOPE_INVALID" xml:space="preserve">
+    <value>请求必须是非空、不含 BOM 且不超过 32768 个字符的 JSON 对象。</value>
+  </data>
+  <data name="REQUEST_ENCODING_INVALID" xml:space="preserve">
+    <value>请求包含无效的 UTF-16 数据。</value>
+  </data>
+  <data name="REQUEST_PROPERTIES_PRIMITIVE" xml:space="preserve">
+    <value>请求属性必须是基本 JSON 值。</value>
+  </data>
+  <data name="REQUEST_DUPLICATE_PROPERTIES" xml:space="preserve">
+    <value>不允许重复的请求属性。</value>
+  </data>
+  <data name="REQUEST_JSON_INVALID" xml:space="preserve">
+    <value>请求必须是有效的 JSON 对象。</value>
+  </data>
+  <data name="REQUEST_PROPERTY_UNSUPPORTED" xml:space="preserve">
+    <value>请求包含不受支持的属性。</value>
+  </data>
+  <data name="REQUEST_VERSION_INVALID" xml:space="preserve">
+    <value>请求必须指定协议版本 1。</value>
+  </data>
+  <data name="REQUEST_COMMAND_REQUIRED" xml:space="preserve">
+    <value>请求必须指定命令字符串。</value>
+  </data>
+  <data name="REQUEST_COMMAND_UNSUPPORTED" xml:space="preserve">
+    <value>请求指定了不受支持的命令。</value>
+  </data>
+  <data name="REQUEST_MODE_NOT_ALLOWED" xml:space="preserve">
+    <value>只有 schedule-enable 接受模式字符串。</value>
+  </data>
+  <data name="REQUEST_MODE_UNSUPPORTED" xml:space="preserve">
+    <value>模式必须是 FixedHours、SunsetToSunrise 或 FollowNightLight。</value>
+  </data>
+  <data name="REQUEST_READ_TIMEOUT" xml:space="preserve">
+    <value>等待完整请求超时。</value>
+  </data>
+  <data name="SERVICE_STOPPING" xml:space="preserve">
+    <value>明暗切换正在停止。</value>
+  </data>
+  <data name="REQUEST_NEWLINE_REQUIRED" xml:space="preserve">
+    <value>UTF-16LE 请求必须以换行符结尾。</value>
+  </data>
+  <data name="REQUEST_SINGLE_REQUIRED" xml:space="preserve">
+    <value>每个连接只允许一个请求。</value>
+  </data>
+  <data name="REQUEST_TOO_LONG" xml:space="preserve">
+    <value>请求超过 32768 个字符的限制。</value>
+  </data>
+  <data name="RESPONSE_TOO_LONG" xml:space="preserve">
+    <value>响应超过 32768 个字符的限制。</value>
+  </data>
+  <data name="CLIENT_LOGON_MISMATCH" xml:space="preserve">
+    <value>客户端不在明暗切换用户的登录会话中。</value>
+  </data>
+  <data name="RESPONSE_MISSING" xml:space="preserve">
+    <value>明暗切换没有返回响应。</value>
+  </data>
+  <data name="COMMAND_FAILED" xml:space="preserve">
+    <value>明暗切换无法处理该命令。</value>
+  </data>
+  <data name="REQUEST_FAILED" xml:space="preserve">
+    <value>明暗切换无法完成该请求。</value>
+  </data>
+  <data name="SCHEDULE_MODE_REQUIRED" xml:space="preserve">
+    <value>计划已关闭。请指定 --mode fixed-hours、sunset-to-sunrise 或 follow-night-light。</value>
+  </data>
+  <data name="SCHEDULE_CHANGED" xml:space="preserve">
+    <value>计划已被另一次设置更新更改。请先运行 status 再重试。</value>
+  </data>
+  <data name="SETTINGS_NOT_LOADED" xml:space="preserve">
+    <value>明暗切换设置尚未成功加载。</value>
+  </data>
+  <data name="THEME_READ_FAILED" xml:space="preserve">
+    <value>无法读取 Windows 主题状态。</value>
+  </data>
+  <data name="COMMAND_UNKNOWN" xml:space="preserve">
+    <value>未知的明暗切换命令。</value>
+  </data>
+  <data name="SETTINGS_READ_ERROR" xml:space="preserve">
+    <value>无法读取明暗切换设置（错误 {0}）。</value>
+  </data>
+  <data name="SETTINGS_JSON_INVALID" xml:space="preserve">
+    <value>明暗切换设置包含无效的 JSON。</value>
+  </data>
+  <data name="SETTINGS_TEMPORARY_FILE_FAILED" xml:space="preserve">
+    <value>无法创建临时设置文件（错误 {0}）。</value>
+  </data>
+  <data name="SETTINGS_WRITE_FAILED" xml:space="preserve">
+    <value>无法写入明暗切换设置。</value>
+  </data>
+  <data name="SETTINGS_UPDATE_READ_FAILED" xml:space="preserve">
+    <value>更新期间无法读取明暗切换设置。</value>
+  </data>
+  <data name="SETTINGS_UPDATE_SUPERSEDED" xml:space="preserve">
+    <value>更新期间明暗切换设置已更改。请再次运行该命令。</value>
+  </data>
+  <data name="SETTINGS_REPLACE_FAILED" xml:space="preserve">
+    <value>无法替换明暗切换设置（错误 {0}）。</value>
+  </data>
+  <data name="SETTINGS_MODE_UNSUPPORTED" xml:space="preserve">
+    <value>配置的 scheduleMode 不受支持。</value>
+  </data>
+  <data name="SETTINGS_PROPERTIES_INVALID" xml:space="preserve">
+    <value>明暗切换设置缺少属性或属性无效。</value>
+  </data>
+  <data name="SETTINGS_RUNTIME_FAILED" xml:space="preserve">
+    <value>无法初始化设置 JSON 运行时。</value>
+  </data>
+  <data name="SETTINGS_OPEN_FAILED" xml:space="preserve">
+    <value>无法打开明暗切换设置（错误 {0}）。</value>
+  </data>
+  <data name="SETTINGS_OPEN_AFTER_INITIALIZATION_FAILED" xml:space="preserve">
+    <value>初始化后无法打开明暗切换设置（打开错误 {0}，发布错误 {1}）。</value>
+  </data>
+  <data name="SETTINGS_INITIALIZATION_FAILED" xml:space="preserve">
+    <value>无法初始化明暗切换设置。</value>
+  </data>
+  <data name="SCHEDULE_MODE_UNSUPPORTED" xml:space="preserve">
+    <value>请求的计划模式不受支持。</value>
+  </data>
+  <data name="SETTINGS_READ_FAILED" xml:space="preserve">
+    <value>无法读取明暗切换设置。</value>
+  </data>
+  <data name="SETTINGS_UPDATE_FAILED" xml:space="preserve">
+    <value>无法更新明暗切换设置。</value>
+  </data>
+  <data name="SUN_TIMES_SAVE_FAILED" xml:space="preserve">
+    <value>无法保存明暗切换的日出日落时间。</value>
+  </data>
+  <data name="SETTINGS_READ_OR_JSON_FAILED" xml:space="preserve">
+    <value>无法读取明暗切换设置，或设置包含无效的 JSON。</value>
+  </data>
+  <data name="THEME_WRITE_FAILED" xml:space="preserve">
+    <value>无法应用或验证所请求的主题（Windows 错误 {0}）。</value>
+  </data>
+  <data name="NIGHT_LIGHT_READ_FAILED" xml:space="preserve">
+    <value>无法读取 Windows 夜间模式状态。</value>
+  </data>
+  <data name="THEME_TARGETS_DISABLED" xml:space="preserve">
+    <value>明暗切换设置中没有启用任何主题目标。</value>
+  </data>
+  <data name="THEME_TOGGLE_READ_FAILED" xml:space="preserve">
+    <value>无法读取当前主题。未更改任何主题。</value>
+  </data>
+  <data name="WORKER_NOTIFY_FAILED" xml:space="preserve">
+    <value>无法通知明暗切换工作进程。</value>
+  </data>
+  <data name="SCHEDULE_STARTED_TIMEOUT" xml:space="preserve">
+    <value>明暗切换未能及时完成。计划可能已更改；请先运行 status 再重试。</value>
+  </data>
+  <data name="SCHEDULE_QUEUED_TIMEOUT" xml:space="preserve">
+    <value>计划请求在执行前已超时。</value>
+  </data>
+  <data name="SCHEDULE_APPLY_FAILED" xml:space="preserve">
+    <value>明暗切换无法应用计划。</value>
+  </data>
+</root>

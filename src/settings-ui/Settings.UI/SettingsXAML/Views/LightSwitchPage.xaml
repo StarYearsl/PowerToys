@@ -238,7 +238,7 @@
                                 Margin="0,16,0,8"
                                 AutomationProperties.AutomationId="CitySearchBox_LightSwitch"
                                 ItemsSource="{x:Bind ViewModel.SearchLocations, Mode=OneWay}"
-                                PlaceholderText="Search for a city near you.."
+                                PlaceholderText="搜索附近的城市.."
                                 QueryIcon="Find"
                                 SuggestionChosen="CityAutoSuggestBox_SuggestionChosen"
                                 TextChanged="CityAutoSuggestBox_TextChanged">

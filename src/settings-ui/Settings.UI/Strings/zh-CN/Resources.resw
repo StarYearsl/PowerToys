@@ -1,0 +1,670 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Activation_Shortcut_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Activation_Shortcut_Description" xml:space="preserve">
+    <value>按下组合键以更改此快捷键</value>
+  </data>
+  <data name="Activation_Shortcut_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Activation_Shortcut_Title" xml:space="preserve">
+    <value>激活快捷键</value>
+  </data>
+  <data name="Activation_Shortcut_With_Disable_Description" xml:space="preserve">
+    <value>按下组合键以更改此快捷键。
+右键单击可移除组合键，从而停用该快捷键。</value>
+  </data>
+  <data name="Appearance_Behavior.Header" xml:space="preserve">
+    <value>外观和行为</value>
+  </data>
+  <data name="Arabic_Saudi_Arabia_Language" xml:space="preserve">
+    <value>阿拉伯语（沙特阿拉伯）</value>
+  </data>
+  <data name="Chinese_Simplified_Language" xml:space="preserve">
+    <value>中文（简体）</value>
+  </data>
+  <data name="Chinese_Traditional_Language" xml:space="preserve">
+    <value>中文（繁体）</value>
+  </data>
+  <data name="CloseDialog.Content" xml:space="preserve">
+    <value>关闭 PowerToys Light Switch 会停止当前正在运行的功能。</value>
+  </data>
+  <data name="CloseDialog.Title" xml:space="preserve">
+    <value>确定要关闭吗？</value>
+  </data>
+  <data name="CloseDialog.PrimaryButtonText" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="CloseDialog.SecondaryButtonText" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Close_NavViewItem.Content" xml:space="preserve">
+    <value>关闭 PowerToys Light Switch</value>
+  </data>
+  <data name="ColorModeHeader.Header" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="ColorPicker_Close.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ConfigureShortcut" xml:space="preserve">
+    <value>配置快捷键</value>
+  </data>
+  <data name="ConfigureShortcutText.Text" xml:space="preserve">
+    <value>指定快捷键</value>
+  </data>
+  <data name="Czech_Language" xml:space="preserve">
+    <value>捷克语</value>
+  </data>
+  <data name="Default_Language" xml:space="preserve">
+    <value>Windows 默认</value>
+  </data>
+  <data name="Dutch_Language" xml:space="preserve">
+    <value>荷兰语</value>
+  </data>
+  <data name="English_Language" xml:space="preserve">
+    <value>英语</value>
+  </data>
+  <data name="French_Language" xml:space="preserve">
+    <value>法语</value>
+  </data>
+  <data name="GPO_SettingIsManaged.Title" xml:space="preserve">
+    <value>此设置由你的组织管理。</value>
+  </data>
+  <data name="General.ModuleTitle" xml:space="preserve">
+    <value>通用</value>
+  </data>
+  <data name="General.ModuleDescription" xml:space="preserve">
+    <value>PowerToys Light Switch 用于在 Windows 的浅色和深色主题之间切换。</value>
+  </data>
+  <data name="General.SecondaryLinksHeader" xml:space="preserve">
+    <value>相关信息</value>
+  </data>
+  <data name="GeneralPageReportBugPackage.Content" xml:space="preserve">
+    <value>生成报告包</value>
+  </data>
+  <data name="GeneralPage_CheckForUpdates.Content" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="GeneralPage_DiagnosticsAndFeedback_Link.Content" xml:space="preserve">
+    <value>了解详细信息</value>
+  </data>
+  <data name="GeneralPage_Documentation.Text" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="GeneralPage_EnableDataDiagnostics.Header" xml:space="preserve">
+    <value>诊断数据</value>
+  </data>
+  <data name="GeneralPage_EnableDataDiagnosticsText.Text" xml:space="preserve">
+    <value>帮助改进 PowerToys Light Switch 的速度、稳定性和使用体验</value>
+  </data>
+  <data name="GeneralPage_EnableViewDiagnosticData.Header" xml:space="preserve">
+    <value>将日志保存到此设备</value>
+  </data>
+  <data name="GeneralPage_EnableViewDiagnosticData.Description" xml:space="preserve">
+    <value>以 .xml 格式在本地保存诊断数据，文件夹中也可能包含 .etl 文件。可能占用 1 GB 或更多磁盘空间。</value>
+  </data>
+  <data name="GeneralPage_PrivacyStatement_URL.Text" xml:space="preserve">
+    <value>隐私声明</value>
+  </data>
+  <data name="GeneralPage_ReportAbug.Text" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="GeneralPage_ReportBugPackage.Header" xml:space="preserve">
+    <value>生成问题报告包</value>
+  </data>
+  <data name="GeneralPage_ReportBugPackage.Description" xml:space="preserve">
+    <value>日志文件会压缩到桌面</value>
+  </data>
+  <data name="GeneralPage_RequestAFeature_URL.Text" xml:space="preserve">
+    <value>请求新功能</value>
+  </data>
+  <data name="GeneralPage_RestartAsAdmin_Button.Content" xml:space="preserve">
+    <value>以管理员身份重新启动</value>
+  </data>
+  <data name="GeneralPage_RunAtStartUp.Header" xml:space="preserve">
+    <value>开机时运行</value>
+  </data>
+  <data name="GeneralPage_RunAtStartUp.Description" xml:space="preserve">
+    <value>PowerToys Light Switch 将自动启动</value>
+  </data>
+  <data name="GeneralPage_ToggleSwitch_AlwaysRunElevated_Link.Content" xml:space="preserve">
+    <value>详细了解管理员模式</value>
+  </data>
+  <data name="GeneralPage_ViewDiagnosticDataButton.Content" xml:space="preserve">
+    <value>查看诊断数据</value>
+  </data>
+  <data name="GeneralPage_ViewDiagnosticDataViewerInfo.Title" xml:space="preserve">
+    <value>重新启动后，查看诊断数据的更改才会生效。</value>
+  </data>
+  <data name="GeneralPage_ViewDiagnosticDataViewerInfoButton.Content" xml:space="preserve">
+    <value>重新启动</value>
+  </data>
+  <data name="GeneralPage_WarningsElevatedApps.Content" xml:space="preserve">
+    <value>与已提升权限的应用一起运行时，显示功能问题警告</value>
+  </data>
+  <data name="GeneralSettings_AlwaysRunAsAdminText.Header" xml:space="preserve">
+    <value>始终以管理员身份运行</value>
+  </data>
+  <data name="GeneralSettings_AlwaysRunAsAdminText.Description" xml:space="preserve">
+    <value>只有以管理员身份运行时才能更改此设置</value>
+  </data>
+  <data name="GeneralSettings_RunningAsAdminText" xml:space="preserve">
+    <value>正在以管理员身份运行</value>
+  </data>
+  <data name="GeneralSettings_RunningAsUserText" xml:space="preserve">
+    <value>正在以普通用户身份运行</value>
+  </data>
+  <data name="General_CantCheck.Title" xml:space="preserve">
+    <value>无法检查更新</value>
+  </data>
+  <data name="General_CheckingForUpdates.Text" xml:space="preserve">
+    <value>正在检查更新</value>
+  </data>
+  <data name="General_DiagnosticsAndFeedback.Header" xml:space="preserve">
+    <value>诊断和反馈</value>
+  </data>
+  <data name="General_DownloadAndInstall.Content" xml:space="preserve">
+    <value>下载并安装</value>
+  </data>
+  <data name="General_Downloading.Text" xml:space="preserve">
+    <value>正在下载</value>
+  </data>
+  <data name="General_FailedToDownloadTheNewVersion.Title" xml:space="preserve">
+    <value>下载新版本失败</value>
+  </data>
+  <data name="General_InstallNow.Content" xml:space="preserve">
+    <value>立即安装</value>
+  </data>
+  <data name="General_LastCheckedDate_TodayAt" xml:space="preserve">
+    <value>今天 {0}</value>
+  </data>
+  <data name="General_LastCheckedDate_YesterdayAt" xml:space="preserve">
+    <value>昨天 {0}</value>
+  </data>
+  <data name="General_PreviewBadge.Text" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="General_Repository.Text" xml:space="preserve">
+    <value>GitHub 仓库</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore.Header" xml:space="preserve">
+    <value>备份和还原设置</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore.Description" xml:space="preserve">
+    <value>如有需要，PowerToys Light Switch 会自动重新启动</value>
+  </data>
+  <data name="General_SettingsBackupAndRestoreLocationText.Header" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="General_SettingsBackupAndRestoreStatusInfo.Header" xml:space="preserve">
+    <value>备份信息</value>
+  </data>
+  <data name="General_SettingsBackupAndRestoreTitle.Header" xml:space="preserve">
+    <value>备份和还原</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_BackupComplete" xml:space="preserve">
+    <value>备份完成。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_BackupError" xml:space="preserve">
+    <value>出现错误。请尝试其他备份位置。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_ButtonBackup.Content" xml:space="preserve">
+    <value>备份</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_ButtonRestore.Content" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_ButtonSelectFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_ButtonSelectLocation.Text" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_CurrentSettingsDiffer" xml:space="preserve">
+    <value>当前设置不一致</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_CurrentSettingsMatch" xml:space="preserve">
+    <value>当前设置一致</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_CurrentSettingsNoChecked" xml:space="preserve">
+    <value>正在检查...</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_CurrentSettingsStatusAt" xml:space="preserve">
+    <value>于</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_CurrentSettingsUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_FailedToParseTime" xml:space="preserve">
+    <value>无法解析时间</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_InvalidBackupLocation" xml:space="preserve">
+    <value>备份位置无效。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_LinkRefresh.Text" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_NoBackupFound" xml:space="preserve">
+    <value>未找到备份</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_NoBackupSyncPath" xml:space="preserve">
+    <value>未选择备份位置。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_NoBackupsFound" xml:space="preserve">
+    <value>没有可还原的备份。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_NoSettingsFilesFound" xml:space="preserve">
+    <value>未找到设置文件。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_NothingToBackup" xml:space="preserve">
+    <value>自上次备份以来设置没有变化，因此未创建新备份。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_NothingToRestore" xml:space="preserve">
+    <value>没有可还原的内容。</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_SettingsFormatError" xml:space="preserve">
+    <value>设置格式有误。请检查设置文件：</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_ThisMachine" xml:space="preserve">
+    <value>这台电脑</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_UnknownBackupSource" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="General_SettingsBackupAndRestore_UnknownBackupTime" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="General_TryAgainToDownloadAndInstall.Content" xml:space="preserve">
+    <value>重试下载并安装</value>
+  </data>
+  <data name="General_UpToDate.Title" xml:space="preserve">
+    <value>已是最新版本</value>
+  </data>
+  <data name="General_UpdateAvailableTitle" xml:space="preserve">
+    <value>有可用更新</value>
+  </data>
+  <data name="General_VersionLastChecked.Text" xml:space="preserve">
+    <value>上次检查：</value>
+  </data>
+  <data name="German_Language" xml:space="preserve">
+    <value>德语</value>
+  </data>
+  <data name="Hebrew_Israel_Language" xml:space="preserve">
+    <value>希伯来语（以色列）</value>
+  </data>
+  <data name="Hungarian_Language" xml:space="preserve">
+    <value>匈牙利语</value>
+  </data>
+  <data name="InAppHotkeyConflictTooltipText" xml:space="preserve">
+    <value>此快捷键已被其他功能占用。</value>
+  </data>
+  <data name="InvalidShortcut.Message" xml:space="preserve">
+    <value>快捷键无效</value>
+  </data>
+  <data name="InvalidShortcutWarningLabel.Text" xml:space="preserve">
+    <value>快捷键应以 **Windows 键**、**Ctrl**、**Alt** 或 **Shift** 开头。</value>
+  </data>
+  <data name="Italian_Language" xml:space="preserve">
+    <value>意大利语</value>
+  </data>
+  <data name="Japanese_Language" xml:space="preserve">
+    <value>日语</value>
+  </data>
+  <data name="Korean_Language" xml:space="preserve">
+    <value>韩语</value>
+  </data>
+  <data name="LanguageHeader.Header" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="LanguageHeader.Description" xml:space="preserve">
+    <value>默认使用简体中文</value>
+  </data>
+  <data name="LanguageRestartInfo.Title" xml:space="preserve">
+    <value>重新启动后，语言更改才会生效</value>
+  </data>
+  <data name="LanguageRestartInfoButton.Content" xml:space="preserve">
+    <value>重新启动</value>
+  </data>
+  <data name="LearnMore_LightSwitch.Text" xml:space="preserve">
+    <value>详细了解明暗切换</value>
+  </data>
+  <data name="LightSwitch.ModuleDescription" xml:space="preserve">
+    <value>按计划、自动或通过快捷键，在浅色和深色模式之间切换。</value>
+  </data>
+  <data name="LightSwitch.ModuleTitle" xml:space="preserve">
+    <value>明暗切换</value>
+  </data>
+  <data name="LightSwitch_ApplyDarkModeExpander.Header" xml:space="preserve">
+    <value>将深色模式应用于</value>
+  </data>
+  <data name="LightSwitch_ApplyDarkModeExpander.Description" xml:space="preserve">
+    <value>选择电脑上哪些部分跟随明暗切换</value>
+  </data>
+  <data name="LightSwitch_AppsCheckbox.Header" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="LightSwitch_AppsCheckbox.Description" xml:space="preserve">
+    <value>支持的应用程序</value>
+  </data>
+  <data name="LightSwitch_BehaviorSettingsGroup.Header" xml:space="preserve">
+    <value>行为</value>
+  </data>
+  <data name="LightSwitch_EnableSettingsCard.Header" xml:space="preserve">
+    <value>明暗切换</value>
+  </data>
+  <data name="LightSwitch_FindLocation.Text" xml:space="preserve">
+    <value>检测位置</value>
+  </data>
+  <data name="LightSwitch_FindLocationAutomation.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>检测位置</value>
+  </data>
+  <data name="LightSwitch_FollowNightLightCardMessage.Text" xml:space="preserve">
+    <value>正在跟随夜间模式设置。</value>
+  </data>
+  <data name="LightSwitch_LatitudeBox.Header" xml:space="preserve">
+    <value>纬度</value>
+  </data>
+  <data name="LightSwitch_LocationDialog.Title" xml:space="preserve">
+    <value>选择位置</value>
+  </data>
+  <data name="LightSwitch_LocationDialog.PrimaryButtonText" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="LightSwitch_LocationDialog.SecondaryButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="LightSwitch_LocationDialog_Description.Text" xml:space="preserve">
+    <value>自动检测位置，或手动输入位置，以便计算日出和日落时间。</value>
+  </data>
+  <data name="LightSwitch_LocationError_Timeout" xml:space="preserve">
+    <value>无法连接位置服务。请重试，或手动输入坐标。</value>
+  </data>
+  <data name="LightSwitch_LocationError_Unavailable" xml:space="preserve">
+    <value>位置服务不可用。请手动输入坐标。</value>
+  </data>
+  <data name="LightSwitch_LocationSettingsCard.Header" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="LightSwitch_LocationSettingsCard.Description" xml:space="preserve">
+    <value>用于自动计算准确的日出和日落时间</value>
+  </data>
+  <data name="LightSwitch_LocationWarningBar.Title" xml:space="preserve">
+    <value>需要位置信息</value>
+  </data>
+  <data name="LightSwitch_LocationWarningBar.Message" xml:space="preserve">
+    <value>请同步位置，以便明暗切换计算正确的日出和日落时间</value>
+  </data>
+  <data name="LightSwitch_LongitudeBox.Header" xml:space="preserve">
+    <value>经度</value>
+  </data>
+  <data name="LightSwitch_ModeFollowNightLight.Content" xml:space="preserve">
+    <value>跟随夜间模式</value>
+  </data>
+  <data name="LightSwitch_ModeManual.Content" xml:space="preserve">
+    <value>固定时间</value>
+  </data>
+  <data name="LightSwitch_ModeOff.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="LightSwitch_ModeSettingsExpander.Header" xml:space="preserve">
+    <value>模式</value>
+  </data>
+  <data name="LightSwitch_ModeSettingsExpander.Description" xml:space="preserve">
+    <value>决定何时开启深色模式</value>
+  </data>
+  <data name="LightSwitch_ModeSunsetToSunrise.Content" xml:space="preserve">
+    <value>日落到日出</value>
+  </data>
+  <data name="LightSwitch_NightLightSettingsButton.Content" xml:space="preserve">
+    <value>自定义夜间模式设置。</value>
+  </data>
+  <data name="LightSwitch_OffsetSettingsCard.Header" xml:space="preserve">
+    <value>偏移（分钟）</value>
+  </data>
+  <data name="LightSwitch_OffsetSettingsCard.Description" xml:space="preserve">
+    <value>通过提前或推迟来调整触发时间</value>
+  </data>
+  <data name="LightSwitch_ScheduleOffMessage.Title" xml:space="preserve">
+    <value>计划已关闭。</value>
+  </data>
+  <data name="LightSwitch_ScheduleSettingsGroup.Header" xml:space="preserve">
+    <value>计划</value>
+  </data>
+  <data name="LightSwitch_SetLocationButton.Content" xml:space="preserve">
+    <value>设置位置</value>
+  </data>
+  <data name="LightSwitch_ShortcutsSettingsGroup.Header" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="LightSwitch_SunriseText.Text" xml:space="preserve">
+    <value>日出</value>
+  </data>
+  <data name="LightSwitch_SunriseTooltip.Text" xml:space="preserve">
+    <value>日出</value>
+  </data>
+  <data name="LightSwitch_SunsetText.Text" xml:space="preserve">
+    <value>日落</value>
+  </data>
+  <data name="LightSwitch_SunsetTooltip.Text" xml:space="preserve">
+    <value>日落</value>
+  </data>
+  <data name="LightSwitch_SystemCheckbox.Header" xml:space="preserve">
+    <value>系统</value>
+  </data>
+  <data name="LightSwitch_SystemCheckbox.Description" xml:space="preserve">
+    <value>任务栏、开始菜单和其他系统界面</value>
+  </data>
+  <data name="LightSwitch_ThemeToggle_Shortcut.Header" xml:space="preserve">
+    <value>主题切换快捷键</value>
+  </data>
+  <data name="LightSwitch_ThemeToggle_Shortcut.Description" xml:space="preserve">
+    <value>在浅色和深色模式之间切换</value>
+  </data>
+  <data name="LightSwitch_TurnOffDarkMode.Header" xml:space="preserve">
+    <value>关闭深色模式</value>
+  </data>
+  <data name="LightSwitch_TurnOnDarkMode.Header" xml:space="preserve">
+    <value>开启深色模式</value>
+  </data>
+  <data name="OpenSource_Notice.Text" xml:space="preserve">
+    <value>开源声明</value>
+  </data>
+  <data name="Persian_Farsi_Language" xml:space="preserve">
+    <value>波斯语</value>
+  </data>
+  <data name="Polish_Language" xml:space="preserve">
+    <value>波兰语</value>
+  </data>
+  <data name="Portuguese_Brazil_Language" xml:space="preserve">
+    <value>葡萄牙语（巴西）</value>
+  </data>
+  <data name="Portuguese_Portugal_Language" xml:space="preserve">
+    <value>葡萄牙语（葡萄牙）</value>
+  </data>
+  <data name="Radio_Theme_Dark.Content" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Radio_Theme_Default.Content" xml:space="preserve">
+    <value>Windows 默认</value>
+  </data>
+  <data name="Radio_Theme_Light.Content" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Russian_Language" xml:space="preserve">
+    <value>俄语</value>
+  </data>
+  <data name="SearchResults_ModulesTitle.Header" xml:space="preserve">
+    <value>模块</value>
+  </data>
+  <data name="SearchResults_NoResultsDescription.Text" xml:space="preserve">
+    <value>请尝试其他搜索词</value>
+  </data>
+  <data name="SearchResults_NoResultsHeader.Text" xml:space="preserve">
+    <value>没有结果</value>
+  </data>
+  <data name="SearchResults_Title.ModuleTitle" xml:space="preserve">
+    <value>搜索结果</value>
+  </data>
+  <data name="Search_ResultsFor" xml:space="preserve">
+    <value>搜索结果：</value>
+  </data>
+  <data name="SeeWhatsNew.Content" xml:space="preserve">
+    <value>查看更新内容</value>
+  </data>
+  <data name="SettingsPage_NewInfoBadge.Text" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="SettingsWindow_AdminTitle" xml:space="preserve">
+    <value>管理员: PowerToys Light Switch 设置</value>
+  </data>
+  <data name="SettingsWindow_Title" xml:space="preserve">
+    <value>PowerToys Light Switch 设置</value>
+  </data>
+  <data name="Shell_General.Content" xml:space="preserve">
+    <value>通用</value>
+  </data>
+  <data name="Shell_LightSwitch.Content" xml:space="preserve">
+    <value>明暗切换</value>
+  </data>
+  <data name="Shell_NavigationMenu_Announce_Collapse" xml:space="preserve">
+    <value>导航已关闭</value>
+  </data>
+  <data name="Shell_NavigationMenu_Announce_Open" xml:space="preserve">
+    <value>导航已打开</value>
+  </data>
+  <data name="Shell_SearchBox.PlaceholderText" xml:space="preserve">
+    <value>搜索设置</value>
+  </data>
+  <data name="Shell_Search_NoResults" xml:space="preserve">
+    <value>没有找到</value>
+  </data>
+  <data name="Shell_Search_ShowAll.Text" xml:space="preserve">
+    <value>显示全部结果</value>
+  </data>
+  <data name="ShortcutConflictControl_Automation.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>快捷键冲突</value>
+  </data>
+  <data name="ShortcutConflictControl_MultipleConflictsFound" xml:space="preserve">
+    <value>发现 {0} 个冲突</value>
+  </data>
+  <data name="ShortcutConflictControl_NoConflictsFound" xml:space="preserve">
+    <value>未发现冲突</value>
+  </data>
+  <data name="ShortcutConflictControl_SingleConflictFound" xml:space="preserve">
+    <value>发现 1 个冲突</value>
+  </data>
+  <data name="ShortcutConflictControl_Title.Text" xml:space="preserve">
+    <value>快捷键冲突</value>
+  </data>
+  <data name="ShortcutConflictWindow_Description.Text" xml:space="preserve">
+    <value>如果检测到快捷键冲突，它们会显示在下方。冲突可能发生在本软件的功能之间，或与 Windows 系统快捷键之间，并可能导致意外行为。如果一切正常，可以忽略该冲突。</value>
+  </data>
+  <data name="ShortcutConflictWindow_IgnoreShortcut.Content" xml:space="preserve">
+    <value>忽略冲突</value>
+  </data>
+  <data name="ShortcutConflictWindow_ModulesUsingShortcut.Text" xml:space="preserve">
+    <value>冲突</value>
+  </data>
+  <data name="ShortcutConflictWindow_NoConflictsDescription.Text" xml:space="preserve">
+    <value>所有快捷键均可正常使用</value>
+  </data>
+  <data name="ShortcutConflictWindow_NoConflictsTitle.Text" xml:space="preserve">
+    <value>未检测到冲突</value>
+  </data>
+  <data name="ShortcutConflictWindow_SystemCard.Header" xml:space="preserve">
+    <value>系统快捷键</value>
+  </data>
+  <data name="ShortcutConflictWindow_SystemCard.Description" xml:space="preserve">
+    <value>此快捷键由 Windows 保留，无法重新指定。</value>
+  </data>
+  <data name="ShortcutConflictWindow_SystemShortcutLink.Content" xml:space="preserve">
+    <value>查看全部 Windows 快捷键</value>
+  </data>
+  <data name="ShortcutConflictWindow_Title" xml:space="preserve">
+    <value>快捷键冲突</value>
+  </data>
+  <data name="ShortcutConflictWindow_TitleTxt.Title" xml:space="preserve">
+    <value>快捷键冲突</value>
+  </data>
+  <data name="Shortcut_Clear.Text" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Shortcut_ClearBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>清除快捷键</value>
+  </data>
+  <data name="Shortcut_ClearToolTip.Text" xml:space="preserve">
+    <value>清除并取消指定此快捷键</value>
+  </data>
+  <data name="Shortcut_Conflict_LearnMore.Content" xml:space="preserve">
+    <value>了解详细信息</value>
+  </data>
+  <data name="Shortcut_Reset.Text" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Shortcut_ResetBtn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重置快捷键</value>
+  </data>
+  <data name="Shortcut_ResetToolTip.Text" xml:space="preserve">
+    <value>重置为默认快捷键</value>
+  </data>
+  <data name="ShowSystemTrayIcon.Description" xml:space="preserve">
+    <value>要打开设置，请再次运行 PowerToys Light Switch</value>
+  </data>
+  <data name="ShowSystemTrayIcon.Header" xml:space="preserve">
+    <value>显示系统托盘图标</value>
+  </data>
+  <data name="ShowThemeAdaptiveTrayIcon.Content" xml:space="preserve">
+    <value>显示与 Windows 主题匹配的单色图标</value>
+  </data>
+  <data name="Spanish_Language" xml:space="preserve">
+    <value>西班牙语</value>
+  </data>
+  <data name="StartupAndPermissions.Header" xml:space="preserve">
+    <value>启动和权限</value>
+  </data>
+  <data name="Swedish_Language" xml:space="preserve">
+    <value>瑞典语</value>
+  </data>
+  <data name="SysHotkeyConflictTooltipText" xml:space="preserve">
+    <value>此快捷键已被默认系统快捷键占用。</value>
+  </data>
+  <data name="ToggleSwitch.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="ToggleSwitch.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="Turkish_Language" xml:space="preserve">
+    <value>土耳其语</value>
+  </data>
+  <data name="Ukrainian_Language" xml:space="preserve">
+    <value>乌克兰语</value>
+  </data>
+  <data name="WarningPotentialShortcutConflict.Message" xml:space="preserve">
+    <value>此快捷键可能存在冲突，但该警告已被忽略。</value>
+  </data>
+  <data name="WarningShortcutAltGr.Message" xml:space="preserve">
+    <value>快捷键可能与 Alt Gr 冲突</value>
+  </data>
+  <data name="WarningShortcutAltGr.ToolTipService.ToolTip" xml:space="preserve">
+    <value>包含 **Ctrl** 和 **Alt** 的快捷键可能会影响某些国际键盘，因为在这些键盘上 **Ctrl** + **Alt** 等于 **Alt Gr**。</value>
+  </data>
+  <data name="Windows_Color_Settings.Content" xml:space="preserve">
+    <value>Windows 颜色设置</value>
+  </data>
+</root>

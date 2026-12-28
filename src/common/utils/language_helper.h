@@ -13,10 +13,10 @@ namespace LanguageHelpers
         auto langJson = json::from_file(languageJsonFilePath.c_str());
         if (!langJson.has_value())
         {
-            return {};
+            return L"zh-CN";
         }
 
-        std::wstring language = langJson->GetNamedString(L"language", L"").c_str();
+        std::wstring language = langJson->GetNamedString(L"language", L"zh-CN").c_str();
         return language;
     }
 }

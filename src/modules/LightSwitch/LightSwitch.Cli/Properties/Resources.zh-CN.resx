@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Help_Text" xml:space="preserve">
+    <value>PowerToys Light Switch
+控制正在运行的明暗切换服务。请先在设置中启用明暗切换。
+
+用法:
+  PowerToys.LightSwitch.CLI.exe &lt;command&gt; [options]
+
+命令:
+  status                         显示当前主题和计划状态。
+  light                          将浅色主题应用到已配置的目标。
+  dark                           将深色主题应用到已配置的目标。
+  toggle                         切换已配置的主题目标。
+  schedule enable [--mode MODE]  启用计划，并可选择模式。
+  schedule disable               关闭计划。
+
+计划模式:
+  fixed-hours, sunset-to-sunrise, follow-night-light
+
+选项:
+  --json                         输出一个 JSON 对象，包括错误。
+  -h, --help                     显示帮助，不连接服务。
+  --version                      显示 CLI 版本，不连接服务。
+
+JSON 命令输出使用服务响应结构: version, success, state 或 error。
+JSON 帮助和版本输出在本地生成: version, success, 以及 help 或 cliVersion。</value>
+  </data>
+  <data name="Description_Root" xml:space="preserve">
+    <value>控制正在运行的 PowerToys Light Switch 服务。</value>
+  </data>
+  <data name="Description_Schedule" xml:space="preserve">
+    <value>启用或关闭计划。</value>
+  </data>
+  <data name="Description_Enable" xml:space="preserve">
+    <value>启用计划。</value>
+  </data>
+  <data name="Description_Disable" xml:space="preserve">
+    <value>关闭计划。</value>
+  </data>
+  <data name="Description_Mode" xml:space="preserve">
+    <value>fixed-hours、sunset-to-sunrise 或 follow-night-light</value>
+  </data>
+  <data name="Description_Status" xml:space="preserve">
+    <value>显示主题和计划状态。</value>
+  </data>
+  <data name="Description_Light" xml:space="preserve">
+    <value>应用浅色主题。</value>
+  </data>
+  <data name="Description_Dark" xml:space="preserve">
+    <value>应用深色主题。</value>
+  </data>
+  <data name="Description_Toggle" xml:space="preserve">
+    <value>切换已配置的主题目标。</value>
+  </data>
+  <data name="Description_Json" xml:space="preserve">
+    <value>输出一个 JSON 对象。</value>
+  </data>
+  <data name="Description_Help" xml:space="preserve">
+    <value>显示帮助。</value>
+  </data>
+  <data name="Description_Version" xml:space="preserve">
+    <value>显示 CLI 版本。</value>
+  </data>
+  <data name="Error_UnknownScheduleMode" xml:space="preserve">
+    <value>未知的计划模式。请使用 fixed-hours、sunset-to-sunrise 或 follow-night-light。</value>
+  </data>
+  <data name="Error_UnrecognizedArgument" xml:space="preserve">
+    <value>无法识别的命令或参数“{0}”。</value>
+  </data>
+  <data name="Error_CommandRequired" xml:space="preserve">
+    <value>请指定命令。schedule 命令需要 enable 或 disable。</value>
+  </data>
+  <data name="Error_TimedOut" xml:space="preserve">
+    <value>请求超时或已取消。它可能已经生效；请先运行 status 再重试。</value>
+  </data>
+  <data name="Error_UnexpectedFailure" xml:space="preserve">
+    <value>无法完成明暗切换命令。请查看明暗切换日志。</value>
+  </data>
+  <data name="Error_RequestTooLarge" xml:space="preserve">
+    <value>明暗切换请求超出协议限制。</value>
+  </data>
+  <data name="Error_UntrustedServer" xml:space="preserve">
+    <value>该管道不属于此安装的明暗切换服务。</value>
+  </data>
+  <data name="Error_ServiceUnavailable" xml:space="preserve">
+    <value>明暗切换不可用。请先在设置中启用它，然后重试。</value>
+  </data>
+  <data name="Error_ConnectionClosed" xml:space="preserve">
+    <value>连接在收到完整响应前已关闭。命令可能已经生效；请先运行 status 再重试。</value>
+  </data>
+  <data name="Error_InvalidUtf16" xml:space="preserve">
+    <value>明暗切换返回了无效的 UTF-16 数据。</value>
+  </data>
+  <data name="Error_ResponseTooLarge" xml:space="preserve">
+    <value>明暗切换响应超出协议限制。</value>
+  </data>
+  <data name="Error_InvalidResponse" xml:space="preserve">
+    <value>明暗切换返回了无效或不兼容的响应。</value>
+  </data>
+  <data name="Hint_Usage" xml:space="preserve">
+    <value>使用 “PowerToys.LightSwitch.CLI.exe --help” 查看用法。</value>
+  </data>
+  <data name="Text_SystemTheme" xml:space="preserve">
+    <value>系统主题: {0}</value>
+  </data>
+  <data name="Text_AppsTheme" xml:space="preserve">
+    <value>应用主题: {0}</value>
+  </data>
+  <data name="Text_ChangeSystem" xml:space="preserve">
+    <value>系统主题更改: {0}</value>
+  </data>
+  <data name="Text_ChangeApps" xml:space="preserve">
+    <value>应用主题更改: {0}</value>
+  </data>
+  <data name="Text_ScheduleMode" xml:space="preserve">
+    <value>计划模式: {0}</value>
+  </data>
+  <data name="Text_ManualOverride" xml:space="preserve">
+    <value>手动覆盖: {0}</value>
+  </data>
+  <data name="Value_Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Value_Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Value_Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Value_Enabled" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="Value_Disabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="Value_Active" xml:space="preserve">
+    <value>生效中</value>
+  </data>
+  <data name="Value_Inactive" xml:space="preserve">
+    <value>未生效</value>
+  </data>
+  <data name="Value_Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Value_FixedHours" xml:space="preserve">
+    <value>固定时间</value>
+  </data>
+  <data name="Value_SunsetToSunrise" xml:space="preserve">
+    <value>日落到日出</value>
+  </data>
+  <data name="Value_FollowNightLight" xml:space="preserve">
+    <value>跟随夜间模式</value>
+  </data>
+</root>

@@ -43,9 +43,9 @@ namespace ManagedCommon.UnitTests
         [TestMethod]
         [DataRow("{\"language\":\"en-US\"}", "en-US")]
         [DataRow("{\"language\":\"\"}", "")]
-        [DataRow("{}", "")]
-        [DataRow("null", "")]
-        [DataRow("{invalid json", "")]
+        [DataRow("{}", "zh-CN")]
+        [DataRow("null", "zh-CN")]
+        [DataRow("{invalid json", "zh-CN")]
         public void LoadLanguage_ParsesValidAndInvalidContent_ReturnsExpectedTag(string content, string expected)
         {
             string file = Path.Combine(_tempDir, LanguageHelper.SettingsFile);
@@ -55,11 +55,11 @@ namespace ManagedCommon.UnitTests
         }
 
         [TestMethod]
-        public void LoadLanguage_WhenFileDoesNotExist_ReturnsEmptyString()
+        public void LoadLanguage_WhenFileDoesNotExist_ReturnsChinese()
         {
             string missingFile = Path.Combine(_tempDir, "missing-language.json");
 
-            Assert.AreEqual(string.Empty, LanguageHelper.LoadLanguage(missingFile));
+            Assert.AreEqual("zh-CN", LanguageHelper.LoadLanguage(missingFile));
         }
     }
 }

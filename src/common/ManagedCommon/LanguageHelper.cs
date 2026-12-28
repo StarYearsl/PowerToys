@@ -14,6 +14,7 @@ namespace ManagedCommon
     {
         public const string SettingsFilePath = "\\Microsoft\\PowerToysLightSwitch\\";
         public const string SettingsFile = "language.json";
+        public const string DefaultLanguage = "zh-CN";
 
         internal sealed class OutGoingLanguageSettings
         {
@@ -39,14 +40,14 @@ namespace ManagedCommon
                     using var reader = new StreamReader(inputStream);
                     string data = reader.ReadToEnd();
 
-                    return JsonSerializer.Deserialize<OutGoingLanguageSettings>(data, SourceGenerationContext.Default.OutGoingLanguageSettings)?.LanguageTag ?? string.Empty;
+                    return JsonSerializer.Deserialize<OutGoingLanguageSettings>(data, SourceGenerationContext.Default.OutGoingLanguageSettings)?.LanguageTag ?? DefaultLanguage;
                 }
                 catch (Exception)
                 {
                 }
             }
 
-            return string.Empty;
+            return DefaultLanguage;
         }
     }
 }

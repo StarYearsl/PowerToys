@@ -840,7 +840,7 @@ void run_settings_window(bool show_oobe_window, bool show_scoobe_window, std::op
         WaitForSingleObject(process_info.hProcess, INFINITE);
         if (WaitForSingleObject(process_info.hProcess, INFINITE) != WAIT_OBJECT_0)
         {
-            show_last_error_message(L"Couldn't wait on the Settings Window to close.", GetLastError(), L"PowerToys - runner");
+            show_last_error_message(L"无法等待设置窗口关闭。", GetLastError(), L"PowerToys Light Switch");
         }
     }
     else
@@ -872,7 +872,7 @@ void bring_settings_to_front()
         DWORD processId;
         if (GetWindowThreadProcessId(hwnd, &processId) && processId == g_settings_process_id)
         {
-            std::wstring windowTitle = L"PowerToys Settings";
+            std::wstring windowTitle = L"PowerToys Light Switch 设置";
 
             WCHAR title[MAX_TITLE_LENGTH];
             int len = GetWindowTextW(hwnd, title, MAX_TITLE_LENGTH);

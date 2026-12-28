@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for more information.
 
 using System;
+using System.Globalization;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -81,6 +82,25 @@ public static class Program
         };
     }
 
+    private static void ApplyLanguage()
+    {
+        string language = LanguageHelper.LoadLanguage();
+        if (string.IsNullOrEmpty(language))
+        {
+            return;
+        }
+
+        try
+        {
+            var culture = CultureInfo.GetCultureInfo(language);
+            CultureInfo.CurrentUICulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+        }
+        catch (CultureNotFoundException)
+        {
+        }
+    }
+
     private static async Task<int> RunAsync(string[] args)
     {
         try
@@ -93,6 +113,8 @@ public static class Program
             {
                 // A host can provide a console whose encoding cannot be changed.
             }
+
+            ApplyLanguage();
 
             using var cancellation = new CancellationTokenSource();
             ConsoleCancelEventHandler cancelHandler = (_, eventArgs) =>

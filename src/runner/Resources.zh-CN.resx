@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ERROR" xml:space="preserve">
+    <value>PowerToys Light Switch 错误</value>
+  </data>
+  <data name="COULDNOT_RESTART_NONELEVATED" xml:space="preserve">
+    <value>无法以普通用户身份启动 PowerToys Light Switch！</value>
+  </data>
+  <data name="COULDNOT_RESTART_ELEVATED" xml:space="preserve">
+    <value>无法以管理员身份启动 PowerToys Light Switch！</value>
+  </data>
+  <data name="ANOTHER_INSTANCE_RUNNING" xml:space="preserve">
+    <value>PowerToys Light Switch 已在运行。</value>
+  </data>
+  <data name="AUTOUPDATE_SUCCESS" xml:space="preserve">
+    <value>PowerToys Light Switch 已成功更新！</value>
+  </data>
+  <data name="MSI_VERSION_IS_ALREADY_RUNNING" xml:space="preserve">
+    <value>已有旧版本的 PowerToys Light Switch 正在运行。</value>
+  </data>
+  <data name="DOWNLOAD_UPDATE_ERROR" xml:space="preserve">
+    <value>无法下载 PowerToys Light Switch 更新！</value>
+  </data>
+  <data name="PT_UPDATE_MESSAGE_BOX_TEXT" xml:space="preserve">
+    <value>PowerToys Light Switch 已成功更新！</value>
+  </data>
+  <data name="STARTUP_DISABLED_BY_POLICY" xml:space="preserve">
+    <value>此设置已被管理员禁用。</value>
+  </data>
+  <data name="STARTUP_DISABLED_BY_USER" xml:space="preserve">
+    <value>此设置已通过 &lt;a href="https://ms_settings_startupapps" target="_blank"&gt;启动设置&lt;/a&gt; 手动禁用。</value>
+  </data>
+  <data name="GITHUB_NEW_VERSION_AVAILABLE" xml:space="preserve">
+    <value>PowerToys Light Switch 有可用更新。</value>
+  </data>
+  <data name="GITHUB_NEW_PREVIEW_VERSION_AVAILABLE" xml:space="preserve">
+    <value>PowerToys Light Switch 预览版有可用更新。</value>
+  </data>
+  <data name="GITHUB_NEW_VERSION_UPDATE_NOW" xml:space="preserve">
+    <value>立即更新</value>
+  </data>
+  <data name="GITHUB_NEW_VERSION_AVAILABLE_OFFER_VISIT" xml:space="preserve">
+    <value>PowerToys Light Switch 有可用更新。请重新安装新版本。</value>
+  </data>
+  <data name="GITHUB_NEW_VERSION_MORE_INFO" xml:space="preserve">
+    <value>更多信息...</value>
+  </data>
+  <data name="TOAST_TITLE" xml:space="preserve">
+    <value>PowerToys Light Switch 更新</value>
+  </data>
+  <data name="QUICK_ACCESS_MENU_TEXT" xml:space="preserve">
+    <value>快速访问\t左键单击</value>
+  </data>
+  <data name="SETTINGS_MENU_TEXT" xml:space="preserve">
+    <value>设置\t双击</value>
+  </data>
+  <data name="SETTINGS_MENU_TEXT_LEFTCLICK" xml:space="preserve">
+    <value>设置\t左键单击</value>
+  </data>
+  <data name="DOCUMENTATION_MENU_TEXT" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="SUBMIT_BUG_TEXT" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="BUGREPORT_SUCCESS" xml:space="preserve">
+    <value>问题报告 .zip 文件已创建到桌面。</value>
+  </data>
+  <data name="BUGREPORT_DIALOG_TITLE" xml:space="preserve">
+    <value>PowerToys Light Switch 问题报告</value>
+  </data>
+  <data name="BUGREPORT_GENERATING" xml:space="preserve">
+    <value>正在生成问题报告</value>
+  </data>
+  <data name="BUGREPORT_GENERATING_HINT" xml:space="preserve">
+    <value>正在收集日志和诊断信息。这可能需要一分钟。</value>
+  </data>
+  <data name="BUGREPORT_DONE_HEADER" xml:space="preserve">
+    <value>问题报告已准备好。</value>
+  </data>
+  <data name="BUGREPORT_DONE_HINT" xml:space="preserve">
+    <value>打开报告页面后，将突出显示的 .zip 文件拖入报告即可附加。</value>
+  </data>
+  <data name="BUGREPORT_FAILED" xml:space="preserve">
+    <value>无法创建问题报告。请重试。</value>
+  </data>
+  <data name="BUGREPORT_OPEN_FOLDER" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="BUGREPORT_CREATE_ISSUE" xml:space="preserve">
+    <value>提交问题</value>
+  </data>
+  <data name="BUGREPORT_CLOSE" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="PT_VERSION_CHANGE_ASK_FOR_COMPUTER_RESTART" xml:space="preserve">
+    <value>已安装新版本的 PowerToys Light Switch。请在方便时重新启动电脑。</value>
+  </data>
+  <data name="TRAY_ICON_ADMIN_TOOLTIP" xml:space="preserve">
+    <value>管理员</value>
+  </data>
+  <data name="CLOSE_MENU_TEXT" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="UPDATE_AVAILABLE_MENU_TEXT" xml:space="preserve">
+    <value>有可用更新</value>
+  </data>
+</root>

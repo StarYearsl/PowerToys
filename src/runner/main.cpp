@@ -86,7 +86,7 @@ void chdir_current_executable()
     PathRemoveFileSpec(executable_path);
     if (!SetCurrentDirectory(executable_path))
     {
-        show_last_error_message(L"Change Directory to Executable Path", GetLastError(), L"PowerToys - runner");
+        show_last_error_message(L"无法切换到程序所在目录。", GetLastError(), L"PowerToys Light Switch");
     }
 }
 
@@ -138,7 +138,7 @@ int runner(bool isProcessElevated, bool openSettings, std::string settingsWindow
                     // Wait a bit, because Windows has a delay until it picks up toast notification registration in the registry
                     Sleep(10000);
                     Logger::info("Showing toast notification asking to restart PC");
-                    notifications::show_toast(GET_RESOURCE_STRING(IDS_PT_VERSION_CHANGE_ASK_FOR_COMPUTER_RESTART).c_str(), L"PowerToys");
+                    notifications::show_toast(GET_RESOURCE_STRING(IDS_PT_VERSION_CHANGE_ASK_FOR_COMPUTER_RESTART).c_str(), L"PowerToys Light Switch");
                 }
             }.detach();
         }
@@ -324,7 +324,7 @@ int WINAPI WinMain(HINSTANCE /*hInstance*/, HINSTANCE /*hPrevInstance*/, LPSTR l
         notifications::remove_toasts_by_tag(notifications::UPDATING_PROCESS_TOAST_TAG);
         notifications::remove_all_scheduled_toasts();
         notifications::show_toast(GET_RESOURCE_STRING(IDS_PT_UPDATE_MESSAGE_BOX_TEXT),
-                                  L"PowerToys",
+                                  L"PowerToys Light Switch",
                                   notifications::toast_params{ notifications::UPDATING_PROCESS_TOAST_TAG });
         break;
     }
